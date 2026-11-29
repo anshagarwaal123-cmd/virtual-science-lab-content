@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#eaf8ed">
+<title>Alternating Current | Virtual Science Lab</title>
+<script id="experiment-metadata" type="application/json">
+{"id":"class-12-alternating-current","title":"Alternating Current","class":"12","chapter":"Alternating Current","chapterNumber":7,"description":"Explore AC generators, peak and RMS values, RLC circuits, resonance, power factor, wattless current and transformers through interactive experiments."}
+</script>
+<style>
+:root{--green:#16834a;--green-dark:#11663a;--green-soft:#e7f7ec;--ink:#173327;--muted:#648071;--line:#d9eade;--paper:#fff;--bg:#f3faf4;--amber:#e5a329;--blue:#287ac2;--red:#d94d4d;--shadow:0 10px 28px rgba(29,91,54,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1220px;margin:auto;padding:22px 20px 46px}
+.hero{background:linear-gradient(120deg,#e2f6e8,#f7fcf8 72%);border:1px solid #d4ebda;border-radius:24px;padding:25px 27px;box-shadow:var(--shadow)}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.hero h1{font-size:clamp(27px,4vw,41px);line-height:1.1;margin:9px 0 10px;letter-spacing:-.035em}.hero p{max-width:790px;color:#567464;margin:0;line-height:1.6}.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.pill{border:1px solid #cde5d3;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;background:#ffffffc9;color:#37644a}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}.section-heading h2{font-size:18px;margin:0}.section-heading p{font-size:12px;color:var(--muted);margin:4px 0 0}.station-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.station-card{min-height:104px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:13px 12px;box-shadow:0 3px 12px rgba(29,91,54,.035);transition:.18s;color:var(--ink)}.station-card:hover{transform:translateY(-2px);border-color:#9dcfaf}.station-card.active{background:#e9f8ed;border:2px solid var(--green);padding:12px 11px;box-shadow:0 5px 16px #16834a18}.station-num{display:inline-flex;align-items:center;justify-content:center;background:#eff7f0;color:var(--green-dark);width:25px;height:25px;border-radius:8px;font-size:12px;font-weight:800;margin-bottom:9px}.station-card.active .station-num{background:var(--green);color:white}.station-card strong{display:block;font-size:12px;line-height:1.25}.station-card small{display:block;color:var(--muted);font-size:10px;margin-top:5px;line-height:1.35}
+.lab-shell{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow);overflow:hidden}.lab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid var(--line);flex-wrap:wrap}.lab-top h2{margin:0;font-size:18px}.lab-top p{margin:4px 0 0;color:var(--muted);font-size:12px}.lab-actions{display:flex;gap:7px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:#315844;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:750}.btn:hover{border-color:#8cc69e;background:#f6fcf7}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.btn.primary:hover{background:var(--green-dark)}
+.stage-wrap{padding:15px 17px 11px}.stage-label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 2px 9px}.stage-label strong{font-size:13px}.stage-label span{font-size:11px;color:var(--muted)}.stage{position:relative;width:100%;height:440px;border-radius:16px;overflow:hidden;border:1px solid #d7eadc;background:#f6fcf7}.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}.stage-hint{position:absolute;left:12px;bottom:11px;background:#ffffffdf;border:1px solid #dcece0;color:#567464;border-radius:9px;padding:6px 9px;font-size:11px;pointer-events:none;max-width:85%}
+.readouts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}.metric{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfefb;min-width:0}.metric span{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}.metric strong{display:block;font-size:18px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.metric small{font-size:10px;color:#809589}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:12px;padding:0 17px 17px}.graph-card,.mission-card,.controls-card,.concept-card{border:1px solid var(--line);border-radius:15px;background:#fcfefc;padding:13px}.card-title{font-size:13px;font-weight:800;margin:0 0 9px}.graph-card canvas{width:100%;height:155px;display:block}.mission-card{background:#f0faf2}.mission-card p{font-size:12px;color:#567464;line-height:1.55;margin:0}.mission-card strong{color:#245e3b}.panel-area{padding:0 17px 18px}.panel{display:none}.panel.active{display:block}.panel-head{border-top:1px solid var(--line);padding:17px 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.panel-head h3{font-size:17px;margin:0}.panel-head p{font-size:12px;color:var(--muted);margin:4px 0 0}.control-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.8fr);gap:12px}.controls-card{background:#fff}.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}.control{min-width:0}.control label{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:750;margin-bottom:7px}.control output{color:var(--green);font-variant-numeric:tabular-nums}.control input[type=range]{width:100%;accent-color:var(--green)}.control select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#f9fdf9;color:var(--ink)}.unit-note{font-size:10px;color:var(--muted);margin-top:3px}.formula{font-family:Georgia,serif;font-size:20px;color:#176b3e;background:#e8f7ec;border-radius:10px;padding:11px 12px;margin:8px 0}.concept-card{background:#f4faf5}.concept-card p,.concept-card li{font-size:12px;line-height:1.55;color:#587465}.concept-card ul{padding-left:17px;margin:8px 0}.concept-card p{margin:7px 0}.observation{margin-top:12px;background:#fff9e9;border:1px solid #f2e2b9;border-radius:12px;padding:11px 13px;color:#765b22;font-size:12px;line-height:1.5}.footer-note{text-align:center;color:#82968b;font-size:11px;padding:15px 0 0}
+@media(max-width:1000px){.station-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:850px){.lower-grid{grid-template-columns:1fr}.control-layout{grid-template-columns:1fr}}@media(max-width:560px){.app{padding:12px 11px 30px}.hero{padding:20px 17px;border-radius:18px}.station-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.station-card{min-height:91px;padding:11px}.station-card.active{padding:10px}.station-card strong{font-size:12px}.lab-shell{border-radius:17px}.lab-top{padding:14px}.stage-wrap{padding:12px 10px 9px}.stage{height:410px;border-radius:12px}.stage-label span{font-size:10px}.readouts{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.metric{padding:9px}.metric strong{font-size:17px}.lower-grid{padding:0 10px 12px}.panel-area{padding:0 10px 13px}.control-grid{grid-template-columns:1fr;gap:13px}.lab-actions .btn{padding:8px 10px}.stage-hint{font-size:10px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero"><div class="eyebrow">Virtual Science Lab · Physics · Class 12</div><h1>Alternating Current</h1><p>Explore how alternating voltage and current behave in generators and AC circuits. Investigate RMS values, reactance, impedance, resonance, power factor and transformers using live interactive models.</p><div class="hero-meta"><span class="pill">Chapter 7</span><span class="pill">6 interactive stations</span><span class="pill">Explore · Measure · Compare</span></div></header>
+<section><div class="section-heading"><div><h2>Choose an experiment station</h2><p>Select a station to open its simulation and controls.</p></div></div><div class="station-grid">
+<button class="station-card active" data-station="generator" aria-pressed="true"><span class="station-num">01</span><strong>AC Generator</strong><small>Rotating coil and induced EMF</small></button>
+<button class="station-card" data-station="rms" aria-pressed="false"><span class="station-num">02</span><strong>AC Waveform & RMS</strong><small>Peak, instant and RMS values</small></button>
+<button class="station-card" data-station="components" aria-pressed="false"><span class="station-num">03</span><strong>Pure R, L and C</strong><small>Reactance and phase relation</small></button>
+<button class="station-card" data-station="resonance" aria-pressed="false"><span class="station-num">04</span><strong>Series LCR Resonance</strong><small>Impedance and resonance</small></button>
+<button class="station-card" data-station="power" aria-pressed="false"><span class="station-num">05</span><strong>AC Power & Power Factor</strong><small>Real, reactive and apparent power</small></button>
+<button class="station-card" data-station="transformer" aria-pressed="false"><span class="station-num">06</span><strong>Transformer</strong><small>Step-up and step-down</small></button>
+</div></section>
+<section class="lab-shell" aria-label="Interactive alternating current experiment">
+<div class="lab-top"><div><h2 id="selectedStationName">AC Generator</h2><p id="selectedStationSub">Rotate a coil in a magnetic field to generate alternating EMF.</p></div><div class="lab-actions"><button class="btn primary" id="playBtn">Pause</button><button class="btn" id="stepBtn">Step</button><button class="btn" id="resetBtn">Reset</button><button class="btn" id="csvBtn">Export CSV</button></div></div>
+<div class="stage-wrap"><div class="stage-label"><strong>Live simulation</strong><span id="stageMode">Interactive model · SI units</span></div><div class="stage"><canvas id="simCanvas" aria-label="Interactive alternating current simulation"></canvas><div class="stage-hint" id="stageHint">Adjust the generator controls below to change its output.</div></div>
+<div class="readouts"><div class="metric"><span id="metric1Label">Peak EMF</span><strong id="metric1">0.00 V</strong><small id="metric1Unit">E₀ = NBAω</small></div><div class="metric"><span id="metric2Label">Frequency</span><strong id="metric2">50.0 Hz</strong><small id="metric2Unit">f = RPM / 60</small></div><div class="metric"><span id="metric3Label">Instantaneous EMF</span><strong id="metric3">0.00 V</strong><small id="metric3Unit">e = E₀ sin ωt</small></div><div class="metric"><span id="metric4Label">RMS voltage</span><strong id="metric4">0.00 V</strong><small id="metric4Unit">E₀ / √2</small></div></div></div>
+<div class="lower-grid"><div class="graph-card"><h3 class="card-title" id="graphTitle">Generated EMF vs time</h3><canvas id="graphCanvas" aria-label="Live AC waveform or response graph"></canvas></div><aside class="mission-card"><h3 class="card-title">Investigation mission</h3><p id="missionText"><strong>Try this:</strong> Increase generator speed. Observe how peak EMF and frequency change. Does doubling RPM double both?</p></aside></div>
+<div class="panel-area">
+<section class="panel active" id="panel-generator"><div class="panel-head"><div><h3>AC generator laboratory</h3><p>Rotate a rectangular coil between magnetic poles and inspect the generated alternating EMF.</p></div></div><div class="control-layout"><div class="controls-card"><h4 class="card-title">Generator controls</h4><div class="control-grid">
+<div class="control"><label for="gRPM">Rotation speed <output id="gRPMOut">3000 RPM</output></label><input id="gRPM" type="range" min="300" max="6000" step="50" value="3000"></div>
+<div class="control"><label for="gB">Magnetic field, B <output id="gBOut">0.50 T</output></label><input id="gB" type="range" min="0.1" max="1.5" step="0.05" value="0.5"></div>
+<div class="control"><label for="gTurns">Number of turns, N <output id="gTurnsOut">100</output></label><input id="gTurns" type="range" min="20" max="300" step="5" value="100"></div>
+<div class="control"><label for="gArea">Coil area, A <output id="gAreaOut">0.020 m²</output></label><input id="gArea" type="range" min="0.005" max="0.05" step="0.001" value="0.02"></div>
+</div></div><aside class="concept-card"><h4 class="card-title">AC generator principle</h4><div class="formula">e = E₀ sin ωt</div><div class="formula">E₀ = NBAω</div><p>A rotating coil experiences a changing magnetic flux. The induced EMF reverses after every half rotation, producing alternating voltage.</p><ul><li>Slip rings connect the rotating coil to the external circuit.</li><li>Brushes maintain electrical contact.</li><li>Peak EMF increases with B, N, A and angular speed.</li></ul></aside></div><div class="observation" id="generatorObservation">Observation: Increasing the coil speed increases both its frequency and peak induced EMF.</div></section>
+<section class="panel" id="panel-rms"><div class="panel-head"><div><h3>AC waveform and RMS laboratory</h3><p>Compare peak, instantaneous, average and RMS values of a sinusoidal AC voltage.</p></div></div><div class="control-layout"><div class="controls-card"><h4 class="card-title">Waveform controls</h4><div class="control-grid">
+<div class="control"><label for="wPeak">Peak voltage, V₀ <output id="wPeakOut">325 V</output></label><input id="wPeak" type="range" min="10" max="500" step="5" value="325"></div>
+<div class="control"><label for="wFreq">Frequency, f <output id="wFreqOut">50 Hz</output></label><input id="wFreq" type="range" min="1" max="100" step="1" value="50"></div>
+<div class="control"><label for="wPhase">Phase angle <output id="wPhaseOut">0°</output></label><input id="wPhase" type="range" min="-180" max="180" step="5" value="0"></div>
+<div class="control"><label for="wShow">Waveform display</label><select id="wShow"><option value="voltage">Voltage only</option><option value="both">Voltage and reference</option></select></div>
+</div></div><aside class="concept-card"><h4 class="card-title">RMS value</h4><div class="formula">Vᵣₘₛ = V₀ / √2</div><div class="formula">Iᵣₘₛ = I₀ / √2</div><p>The RMS value of AC is the equivalent DC value that produces the same heating effect in a resistor.</p><ul><li>For a sinusoidal waveform, RMS is about 0.707 times peak.</li><li>The average over one complete cycle is zero.</li><li>Instantaneous voltage depends on phase and time.</li></ul></aside></div><div class="observation" id="rmsObservation">Observation: A 325 V peak sinusoidal waveform has an RMS value of approximately 230 V.</div></section>
+<section class="panel" id="panel-components"><div class="panel-head"><div><h3>Pure resistor, inductor and capacitor</h3><p>Investigate reactance and the phase relationship between current and voltage in a pure AC component.</p></div></div><div class="control-layout"><div class="controls-card"><h4 class="card-title">Circuit controls</h4><div class="control-grid">
+<div class="control"><label for="cMode">Circuit element</label><select id="cMode"><option value="R">Pure resistor (R)</option><option value="L">Pure inductor (L)</option><option value="C">Pure capacitor (C)</option></select></div>
+<div class="control"><label for="cFreq">Frequency, f <output id="cFreqOut">50 Hz</output></label><input id="cFreq" type="range" min="1" max="500" step="1" value="50"></div>
+<div class="control"><label for="cVoltage">Supply voltage, Vᵣₘₛ <output id="cVoltageOut">100 V</output></label><input id="cVoltage" type="range" min="10" max="240" step="5" value="100"></div>
+<div class="control"><label for="cValue">Component value <output id="cValueOut">20 Ω</output></label><input id="cValue" type="range" min="1" max="100" step="1" value="20"></div>
+</div></div><aside class="concept-card"><h4 class="card-title">Reactance and phase</h4><div class="formula">Xₗ = 2πfL</div><div class="formula">X꜀ = 1 / (2πfC)</div><p>For a pure resistor, current and voltage are in phase. In an ideal inductor, current lags voltage by 90°. In an ideal capacitor, current leads voltage by 90°.</p><ul><li>Inductive reactance increases with frequency.</li><li>Capacitive reactance decreases with frequency.</li><li>Ideal L and C take zero average power.</li></ul></aside></div><div class="observation" id="componentsObservation">Observation: Select R, L or C and compare the voltage and current waveforms.</div></section>
+<section class="panel" id="panel-resonance"><div class="panel-head"><div><h3>Series LCR circuit and resonance</h3><p>Explore how current changes with frequency in a resistor, inductor and capacitor connected in series.</p></div></div><div class="control-layout"><div class="controls-card"><h4 class="card-title">LCR circuit controls</h4><div class="control-grid">
+<div class="control"><label for="lFreq">Supply frequency, f <output id="lFreqOut">50 Hz</output></label><input id="lFreq" type="range" min="5" max="500" step="1" value="50"></div>
+<div class="control"><label for="lVoltage">Supply voltage, Vᵣₘₛ <output id="lVoltageOut">100 V</output></label><input id="lVoltage" type="range" min="10" max="240" step="5" value="100"></div>
+<div class="control"><label for="lResistance">Resistance, R <output id="lResistanceOut">30 Ω</output></label><input id="lResistance" type="range" min="5" max="150" step="1" value="30"></div>
+<div class="control"><label for="lInductance">Inductance, L <output id="lInductanceOut">0.20 H</output></label><input id="lInductance" type="range" min="0.02" max="1.00" step="0.01" value="0.20"></div>
+<div class="control"><label for="lCapacitance">Capacitance, C <output id="lCapacitanceOut">100 μF</output></label><input id="lCapacitance" type="range" min="10" max="500" step="5" value="100"></div>
+</div></div><aside class="concept-card"><h4 class="card-title">Series LCR relationships</h4><div class="formula">Z = √[R² + (Xₗ − X꜀)²]</div><div class="formula">f₀ = 1 / (2π√LC)</div><p>At resonance, inductive and capacitive reactances are equal. Impedance is minimum and current is maximum in a series LCR circuit.</p><ul><li>At resonance: Xₗ = X꜀ and Z = R.</li><li>Current and supply voltage are in phase.</li><li>Changing R changes the height and sharpness of the resonance peak.</li></ul></aside></div><div class="observation" id="resonanceObservation">Observation: Move the supply frequency towards the resonant frequency. The circuit current reaches its maximum at resonance.</div></section>
+<section class="panel" id="panel-power"><div class="panel-head"><div><h3>AC power and power factor</h3><p>Measure real power, apparent power and power factor for a series LCR load.</p></div></div><div class="control-layout"><div class="controls-card"><h4 class="card-title">Power circuit controls</h4><div class="control-grid">
+<div class="control"><label for="pVoltage">Supply voltage, Vᵣₘₛ <output id="pVoltageOut">230 V</output></label><input id="pVoltage" type="range" min="10" max="240" step="5" value="230"></div>
+<div class="control"><label for="pFreq">Frequency, f <output id="pFreqOut">50 Hz</output></label><input id="pFreq" type="range" min="1" max="500" step="1" value="50"></div>
+<div class="control"><label for="pR">Resistance, R <output id="pROut">40 Ω</output></label><input id="pR" type="range" min="5" max="150" step="1" value="40"></div>
+<div class="control"><label for="pL">Inductance, L <output id="pLOut">0.15 H</output></label><input id="pL" type="range" min="0.01" max="1" step="0.01" value="0.15"></div>
+<div class="control"><label for="pC">Capacitance, C <output id="pCOut">100 μF</output></label><input id="pC" type="range" min="10" max="500" step="5" value="100"></div>
+</div></div><aside class="concept-card"><h4 class="card-title">AC power</h4><div class="formula">P = Vᵣₘₛ Iᵣₘₛ cos φ</div><div class="formula">Power factor = cos φ = R / Z</div><p>Real power is the average rate of energy transfer. Apparent power is VᵣₘₛIᵣₘₛ, while reactive power is associated with energy temporarily stored and returned by L and C.</p><ul><li>Pure inductor or capacitor: ideal average power is zero.</li><li>At resonance in a series LCR circuit, power factor is 1.</li><li>Wattless current means current flows but average power is zero.</li></ul></aside></div><div class="observation" id="powerObservation">Observation: Adjust L and C to see how power factor and average power vary with reactance.</div></section>
+<section class="panel" id="panel-transformer"><div class="panel-head"><div><h3>Transformer laboratory</h3><p>Investigate how the turns ratio changes voltage and current in an ideal transformer.</p></div></div><div class="control-layout"><div class="controls-card"><h4 class="card-title">Transformer controls</h4><div class="control-grid">
+<div class="control"><label for="tVoltage">Primary voltage, Vp <output id="tVoltageOut">230 V</output></label><input id="tVoltage" type="range" min="20" max="240" step="5" value="230"></div>
+<div class="control"><label for="tPrimary">Primary turns, Np <output id="tPrimaryOut">500</output></label><input id="tPrimary" type="range" min="100" max="2000" step="50" value="500"></div>
+<div class="control"><label for="tSecondary">Secondary turns, Ns <output id="tSecondaryOut">1000</output></label><input id="tSecondary" type="range" min="100" max="3000" step="50" value="1000"></div>
+<div class="control"><label for="tLoad">Load resistance <output id="tLoadOut">100 Ω</output></label><input id="tLoad" type="range" min="10" max="500" step="5" value="100"></div>
+<div class="control"><label for="tEfficiency">Efficiency <output id="tEfficiencyOut">95%</output></label><input id="tEfficiency" type="range" min="60" max="100" step="1" value="95"></div>
+</div></div><aside class="concept-card"><h4 class="card-title">Transformer equations</h4><div class="formula">Vs / Vp = Ns / Np</div><div class="formula">η = (Pout / Pin) × 100%</div><p>A transformer works with changing magnetic flux. AC in the primary coil creates a changing core flux, which induces EMF in the secondary coil.</p><ul><li>Step-up: Ns greater than Np.</li><li>Step-down: Ns less than Np.</li><li>For an ideal transformer, input power equals output power.</li></ul></aside></div><div class="observation" id="transformerObservation">Observation: Increase the secondary turns to step up the voltage. The secondary current changes inversely for an ideal transformer.</div></section>
+</div></section>
+<div class="footer-note">Virtual Science Lab · Explore safely, observe carefully and record your results.</div>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas=$('simCanvas'),ctx=canvas.getContext('2d'),graph=$('graphCanvas'),gctx=graph.getContext('2d');
+const names={generator:'AC Generator',rms:'AC Waveform & RMS',components:'Pure R, L and C',resonance:'Series LCR Resonance',power:'AC Power & Power Factor',transformer:'Transformer'};
+const subtitles={generator:'Rotate a coil in a magnetic field to generate alternating EMF.',rms:'Compare peak, instantaneous and RMS values of sinusoidal AC.',components:'Compare reactance and phase in pure resistor, inductor and capacitor circuits.',resonance:'Find the resonant frequency and observe maximum current in a series LCR circuit.',power:'Investigate real power, apparent power, reactive power and wattless current.',transformer:'Explore voltage and current transformation using primary and secondary turns.'};
+const missions={generator:'<strong>Try this:</strong> Increase generator speed. Observe how peak EMF and frequency change. Does doubling RPM double both?',rms:'<strong>Try this:</strong> Set peak voltage to 325 V. Compare the displayed RMS value with 230 V. Change frequency while watching the RMS value.',components:'<strong>Try this:</strong> Choose L and then C. Compare the phase offset of current relative to voltage. Increase frequency and observe how reactance changes.',resonance:'<strong>Try this:</strong> Read the resonant frequency, then set the supply frequency close to it. Observe impedance and current. Increase R and compare the peak.',power:'<strong>Try this:</strong> Change the inductance and capacitance to make the circuit strongly inductive or capacitive. Observe the power factor and real power.',transformer:'<strong>Try this:</strong> Set secondary turns above primary turns, then below them. Compare voltage and current ratios.'};
+const defaults={gRPM:3000,gB:.5,gTurns:100,gArea:.02,wPeak:325,wFreq:50,wPhase:0,wShow:'voltage',cMode:'R',cFreq:50,cVoltage:100,cValue:20,lFreq:50,lVoltage:100,lResistance:30,lInductance:.2,lCapacitance:100,pVoltage:230,pFreq:50,pR:40,pL:.15,pC:100,tVoltage:230,tPrimary:500,tSecondary:1000,tLoad:100,tEfficiency:95};
+let station='generator',playing=true,elapsed=0,lastTime=0,lastDraw=0,history=[],sampleCounter=0;
+const number=id=>Number($(id).value);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=(v,d=2)=>Number.isFinite(v)?Number(v).toFixed(d):'—';
+const omega=f=>2*Math.PI*f;
+const calcLCR=(f,R,L,C,V)=>{const XL=omega(f)*L,XC=1/(omega(f)*C),X=XL-XC,Z=Math.hypot(R,X),I=V/Z,phi=Math.atan2(X,R),pf=Math.cos(phi);return{XL,XC,X,Z,I,phi,pf,P:V*I*pf,Q:V*I*Math.sin(phi),S:V*I,f0:1/(2*Math.PI*Math.sqrt(L*C))};};
+function text(c,s,x,y,size=13,color='#315b45',weight=600,align='left'){c.save();c.font=`${weight} ${size}px system-ui`;c.fillStyle=color;c.textAlign=align;c.fillText(s,x,y);c.restore();}
+function arrow(c,x1,y1,x2,y2,color='#16834a',width=3){c.save();c.strokeStyle=color;c.fillStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();const a=Math.atan2(y2-y1,x2-x1);c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-10*Math.cos(a-.48),y2-10*Math.sin(a-.48));c.lineTo(x2-10*Math.cos(a+.48),y2-10*Math.sin(a+.48));c.closePath();c.fill();c.restore();}
+function rounded(c,x,y,w,h,r,fill,stroke){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=1.4;c.stroke();}}
+function fitCanvas(c,context){const r=c.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);c.width=Math.max(1,Math.round(r.width*dpr));c.height=Math.max(1,Math.round(r.height*dpr));context.setTransform(dpr,0,0,dpr,0,0);}
+function drawGrid(c,w,h){c.fillStyle='#f6fcf7';c.fillRect(0,0,w,h);c.fillStyle='#e8f3ea';for(let x=14;x<w;x+=28)for(let y=14;y<h;y+=28){c.beginPath();c.arc(x,y,1,0,Math.PI*2);c.fill();}}
+function drawCoil(c,x,y,rx,ry,color='#b87836',turns=8){c.save();c.strokeStyle=color;c.lineWidth=3;for(let i=0;i<turns;i++){const xx=x+(i-(turns-1)/2)*4;c.beginPath();c.ellipse(xx,y,rx,ry,0,0,Math.PI*2);c.stroke();}c.restore();}
+function drawGenerator(w,h){
+ const rpm=number('gRPM'),B=number('gB'),N=number('gTurns'),A=number('gArea'),f=rpm/60,om=omega(f),E=N*B*A*om,phase=om*elapsed;
+ const cx=w*.5,cy=h*.48,coilW=Math.min(w*.25,150),coilH=Math.min(h*.19,85),a=phase;
+ rounded(ctx,w*.09,h*.27,w*.14,h*.43,12,'#e5f1f8','#b7d3e3');rounded(ctx,w*.77,h*.27,w*.14,h*.43,12,'#f8e8e7','#e7bcbc');
+ text(ctx,'N',w*.16,h*.49,25,'#3476a9',850,'center');text(ctx,'S',w*.84,h*.49,25,'#c34d4d',850,'center');
+ for(let y=h*.33;y<h*.68;y+=30){arrow(ctx,w*.27,y,w*.72,y,'#91bbd7',1.5);}
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.strokeStyle='#b97b35';ctx.lineWidth=5;ctx.fillStyle='#d9a25f33';ctx.fillRect(-coilW/2,-coilH/2,coilW,coilH);ctx.strokeRect(-coilW/2,-coilH/2,coilW,coilH);ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.fillStyle='#8c633b';ctx.fill();ctx.restore();
+ ctx.save();ctx.strokeStyle='#b87932';ctx.lineWidth=4;ctx.beginPath();ctx.arc(cx,cy+coilH*.83,26,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(cx+54,cy+coilH*.83,26,0,Math.PI*2);ctx.stroke();ctx.restore();
+ text(ctx,'Rotating coil',cx,cy-coilH*.8-20,13,'#865d31',750,'center');text(ctx,'Slip rings',cx+5,cy+coilH*.83+43,12,'#865d31',700,'center');
+ arrow(ctx,cx+coilW*.72,cy-coilH*.65,cx+coilW*.88,cy-coilH*.8,'#16834a',3);text(ctx,`ω = ${fmt(om,1)} rad/s`,cx,cy+coilH*.83+82,13,'#286c45',700,'center');
+ text(ctx,`Generated EMF: ${fmt(E*Math.sin(phase),1)} V`,w*.5,h-35,14,'#286c45',800,'center');
+}
+function drawWaveStation(w,h,mode){
+ const cy=h*.49,amp=Math.min(h*.27,110),left=w*.12,right=w*.9,peak=mode==='rms'?number('wPeak'):100;
+ const f=mode==='rms'?number('wFreq'):mode==='transformer'?50:number('cFreq');
+ let phase=mode==='rms'?number('wPhase')*Math.PI/180:0;
+ let shift=mode==='components'?(number('cMode')==='L'?-Math.PI/2:number('cMode')==='C'?Math.PI/2:0):0;
+ ctx.save();ctx.strokeStyle='#9db6a5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,cy);ctx.lineTo(right,cy);ctx.moveTo(left,cy-amp-15);ctx.lineTo(left,cy+amp+15);ctx.stroke();ctx.restore();
+ const drawLine=(offset,color,label,ph)=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=240;i++){const x=i/240,theta=2*Math.PI*x+phase+ph,y=cy-offset-amp*Math.sin(theta);const px=left+x*(right-left);if(i===0)ctx.moveTo(px,y);else ctx.lineTo(px,y);}ctx.stroke();ctx.restore();text(ctx,label,right,cy-offset-amp-11,12,color,750,'right');};
+ drawLine(0,'#16834a',mode==='rms'?'Voltage':'Supply voltage',0);
+ if(mode==='components')drawLine(0,'#d38a26','Current',shift);
+ if(mode==='rms'&&$('wShow').value==='both')drawLine(0,'#287ac2','Reference',0);
+ if(mode==='transformer')drawLine(0,'#287ac2','Secondary waveform',0);
+ const x=left+((elapsed*f)%1)*(right-left),theta=2*Math.PI*f*elapsed+phase;
+ const y=cy-amp*Math.sin(theta);ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fillStyle='#d94d4d';ctx.fill();
+ text(ctx,`f = ${fmt(f,1)} Hz`,left,cy+amp+43,12,'#5b7766',700);text(ctx,'Time →',right,cy+amp+43,12,'#5b7766',700,'right');
+}
+function drawComponents(w,h){
+ const mode=$('cMode').value,x=w*.5,y=h*.34;
+ rounded(ctx,w*.12,y-38,95,76,12,'#fff','#b9d8c2');text(ctx,'AC SOURCE',w*.12+47,y+5,12,'#4b765b',800,'center');
+ ctx.save();ctx.strokeStyle='#6c9279';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(w*.12+95,y);ctx.lineTo(w*.36,y);ctx.lineTo(w*.36,y-42);ctx.lineTo(w*.64,y-42);ctx.lineTo(w*.64,y);ctx.lineTo(w*.88,y);ctx.stroke();ctx.restore();
+ if(mode==='R'){ctx.save();ctx.strokeStyle='#b87633';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(w*.36,y-42);for(let i=0;i<7;i++)ctx.lineTo(w*.38+i*.035*w,y-42+(i%2?16:-16));ctx.lineTo(w*.64,y-42);ctx.stroke();ctx.restore();text(ctx,'R',x,y-72,15,'#8b622f',800,'center');}
+ if(mode==='L'){drawCoil(ctx,x,y-42,23,19,'#b87836',7);text(ctx,'L',x,y-76,15,'#8b622f',800,'center');}
+ if(mode==='C'){ctx.save();ctx.strokeStyle='#287ac2';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x-8,y-63);ctx.lineTo(x-8,y-21);ctx.moveTo(x+8,y-63);ctx.lineTo(x+8,y-21);ctx.stroke();ctx.restore();text(ctx,'C',x,y-76,15,'#287ac2',800,'center');}
+ text(ctx,mode==='R'?'Current and voltage in phase':mode==='L'?'Current lags voltage by 90°':'Current leads voltage by 90°',x,y+62,13,'#286c45',750,'center');
+ const left=w*.12,right=w*.88,base=h*.77,amp=Math.min(42,h*.11),f=number('cFreq'),phase=mode==='L'?-Math.PI/2:mode==='C'?Math.PI/2:0;
+ ctx.save();ctx.strokeStyle='#9db6a5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,base);ctx.lineTo(right,base);ctx.stroke();ctx.restore();
+ const wave=(ph,color,label)=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2.7;ctx.beginPath();for(let i=0;i<=180;i++){const u=i/180,t=elapsed+(u-.5)/f,xx=left+u*(right-left),yy=base-amp*Math.sin(omega(f)*t+ph);if(i===0)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy);}ctx.stroke();ctx.restore();text(ctx,label,right,base-amp-12,11,color,700,'right');};
+ wave(0,'#16834a','Voltage');wave(phase,'#287ac2','Current');text(ctx,'One AC cycle →',left,base+amp+19,10,'#647d6c',600);
+}
+function drawResonance(w,h){
+ const R=number('lResistance'),L=number('lInductance'),C=number('lCapacitance')*1e-6,f=number('lFreq'),V=number('lVoltage'),d=calcLCR(f,R,L,C,V),cx=w*.5,cy=h*.43;
+ rounded(ctx,w*.17,cy-35,w*.16,70,12,'#fff','#b7d8c0');text(ctx,'R',w*.25,cy+7,21,'#92652f',800,'center');
+ rounded(ctx,w*.42,cy-35,w*.16,70,12,'#fff','#b7d8c0');text(ctx,'L',w*.5,cy+7,21,'#92652f',800,'center');
+ rounded(ctx,w*.67,cy-35,w*.16,70,12,'#fff','#b7d8c0');text(ctx,'C',w*.75,cy+7,21,'#287ac2',800,'center');
+ ctx.save();ctx.strokeStyle='#6b9078';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(w*.09,cy);ctx.lineTo(w*.17,cy);ctx.moveTo(w*.33,cy);ctx.lineTo(w*.42,cy);ctx.moveTo(w*.58,cy);ctx.lineTo(w*.67,cy);ctx.moveTo(w*.83,cy);ctx.lineTo(w*.91,cy);ctx.stroke();ctx.restore();
+ text(ctx,`Z = ${fmt(d.Z,2)} Ω`,cx,cy+92,14,'#286c45',750,'center');text(ctx,`I = ${fmt(d.I,3)} A`,cx,cy+119,14,'#286c45',750,'center');
+ const px=w*.5,py=h*.78,scale=Math.min(w*.22,120)/Math.max(d.R,Math.abs(d.X),.1);
+ arrow(ctx,px,py,px+d.R*scale,py,'#16834a',3);
+ arrow(ctx,px+d.R*scale,py,px+d.R*scale,py-d.X*scale,'#287ac2',3);arrow(ctx,px,py,px+d.R*scale,py-d.X*scale,'#d38a26',3);
+ text(ctx,'R',px+d.R*scale+5,py+13,11,'#16834a',700);text(ctx,'Xₗ − X꜀',px+d.R*scale+7,py-d.X*scale-8,11,'#287ac2',700);
+ text(ctx,`Phase angle φ = ${fmt(d.phi*180/Math.PI,1)}°`,cx,h-18,12,'#5b7766',700,'center');
+}
+function drawPower(w,h){
+ const V=number('pVoltage'),f=number('pFreq'),R=number('pR'),L=number('pL'),C=number('pC')*1e-6,d=calcLCR(f,R,L,C,V),x=w*.34,y=h*.68,s=(w*.34)/(Math.abs(d.P)+Math.abs(d.Q)+1);
+ arrow(ctx,x,y,x+d.P*s,y,'#16834a',4);arrow(ctx,x+d.P*s,y,x+d.P*s,y-d.Q*s,'#287ac2',4);arrow(ctx,x,y,x+d.P*s,y-d.Q*s,'#d38a26',4);
+ text(ctx,`P = ${fmt(d.P,1)} W`,x+d.P*s/2,y+23,12,'#16834a',750,'center');text(ctx,`Q = ${fmt(d.Q,1)} var`,x+d.P*s+9,y-d.Q*s/2,12,'#287ac2',750);text(ctx,`S = ${fmt(d.S,1)} VA`,x+d.P*s+7,y-d.Q*s-8,12,'#a36e1e',750);
+ rounded(ctx,w*.07,h*.17,w*.86,82,14,'#fff','#d7eade');text(ctx,`Power factor = ${fmt(d.pf,3)}`,w*.5,h*.17+32,17,'#16834a',800,'center');text(ctx,`Phase angle = ${fmt(d.phi*180/Math.PI,1)}°`,w*.5,h*.17+57,12,'#5b7766',700,'center');
+}
+function drawTransformer(w,h){
+ const cx=w*.5,cy=h*.47;ctx.save();ctx.fillStyle='#d4ded8';ctx.fillRect(cx-22,cy-125,44,250);ctx.fillRect(cx-125,cy-125,250,28);ctx.fillRect(cx-125,cy+97,250,28);ctx.fillStyle='#b8c9bd';ctx.fillRect(cx-10,cy-105,20,210);ctx.restore();
+ const drawW=(x,turns,color)=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=3;let loops=clamp(Math.round(turns/100),2,15);for(let i=0;i<loops;i++){ctx.beginPath();ctx.ellipse(x,cy-83+i*11,22,8,0,0,Math.PI*2);ctx.stroke();}ctx.restore();};
+ drawW(cx-73,number('tPrimary'),'#c07a37');drawW(cx+73,number('tSecondary'),'#287ac2');
+ text(ctx,`Primary · ${number('tPrimary')} turns`,cx-75,cy+115,12,'#95612b',750,'center');text(ctx,`Secondary · ${number('tSecondary')} turns`,cx+80,cy+115,12,'#287ac2',750,'center');
+ arrow(ctx,cx-175,cy-20,cx-115,cy-20,'#16834a',3);arrow(ctx,cx+115,cy-20,cx+175,cy-20,'#287ac2',3);text(ctx,'AC input',cx-175,cy-43,12,'#16834a',700,'center');text(ctx,'Output',cx+175,cy-43,12,'#287ac2',700,'center');
+ text(ctx,number('tSecondary')>number('tPrimary')?'STEP-UP TRANSFORMER':number('tSecondary')<number('tPrimary')?'STEP-DOWN TRANSFORMER':'1:1 TRANSFORMER',cx,h-24,14,'#286c45',850,'center');
+}
+function draw(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;drawGrid(ctx,w,h);text(ctx,names[station],18,27,13,'#286c45',800);if(station==='generator')drawGenerator(w,h);else if(station==='rms')drawWaveStation(w,h,'rms');else if(station==='components')drawComponents(w,h);else if(station==='resonance')drawResonance(w,h);else if(station==='power')drawPower(w,h);else drawTransformer(w,h);}
+function updateOutputLabels(){
+ const pairs={gRPM:['gRPMOut',v=>`${v} RPM`],gB:['gBOut',v=>`${fmt(v,2)} T`],gTurns:['gTurnsOut',v=>v],gArea:['gAreaOut',v=>`${fmt(v,3)} m²`],wPeak:['wPeakOut',v=>`${v} V`],wFreq:['wFreqOut',v=>`${v} Hz`],wPhase:['wPhaseOut',v=>`${v}°`],cFreq:['cFreqOut',v=>`${v} Hz`],cVoltage:['cVoltageOut',v=>`${v} V`],lFreq:['lFreqOut',v=>`${v} Hz`],lVoltage:['lVoltageOut',v=>`${v} V`],lResistance:['lResistanceOut',v=>`${v} Ω`],lInductance:['lInductanceOut',v=>`${fmt(v,2)} H`],lCapacitance:['lCapacitanceOut',v=>`${v} μF`],pVoltage:['pVoltageOut',v=>`${v} V`],pFreq:['pFreqOut',v=>`${v} Hz`],pR:['pROut',v=>`${v} Ω`],pL:['pLOut',v=>`${fmt(v,2)} H`],pC:['pCOut',v=>`${v} μF`],tVoltage:['tVoltageOut',v=>`${v} V`],tPrimary:['tPrimaryOut',v=>v],tSecondary:['tSecondaryOut',v=>v],tLoad:['tLoadOut',v=>`${v} Ω`],tEfficiency:['tEfficiencyOut',v=>`${v}%`]};
+ Object.entries(pairs).forEach(([id,[out,fmtFn]])=>$(out).textContent=fmtFn(number(id)));
+ const cv=number('cValue'),mode=$('cMode').value;$('cValueOut').textContent=mode==='R'?`${cv} Ω`:mode==='L'?`${cv} mH`:`${cv} μF`;
+}
+function setMetric(i,label,value,unit){$(`metric${i}Label`).textContent=label;$(`metric${i}`).textContent=value;$(`metric${i}Unit`).textContent=unit;}
+function getModel(){
+ if(station==='generator'){
+  const rpm=number('gRPM'),f=rpm/60,om=omega(f),peak=number('gTurns')*number('gB')*number('gArea')*om,inst=peak*Math.sin(om*elapsed);
+  return {metrics:[['Peak EMF',`${fmt(peak,2)} V`,'E₀ = NBAω'],['Frequency',`${fmt(f,2)} Hz`,'f = RPM / 60'],['Instantaneous EMF',`${fmt(inst,2)} V`,'e = E₀ sin ωt'],['RMS voltage',`${fmt(peak/Math.sqrt(2),2)} V`,'E₀ / √2'],],obs:'The peak EMF is proportional to magnetic field, number of turns, coil area and angular speed. Frequency is the number of coil rotations per second.',graphValue:inst};
+ }
+ if(station==='rms'){
+  const peak=number('wPeak'),f=number('wFreq'),phase=number('wPhase')*Math.PI/180,inst=peak*Math.sin(omega(f)*elapsed+phase),rms=peak/Math.sqrt(2);
+  return {metrics:[['Peak voltage',`${fmt(peak,1)} V`,'V₀'],['RMS voltage',`${fmt(rms,2)} V`,'V₀ / √2'],['Instantaneous voltage',`${fmt(inst,2)} V`,'v = V₀ sin(ωt + φ)'],['Cycle average','0.00 V','Complete sinusoidal cycle']],obs:`The RMS value is ${fmt(rms,2)} V, independent of frequency and phase for this fixed peak voltage. The average over a full cycle is zero.`,graphValue:inst};
+ }
+ if(station==='components'){
+  const mode=$('cMode').value,f=number('cFreq'),V=number('cVoltage'),val=number('cValue');let X,I,phase,label;
+  if(mode==='R'){X=val;I=V/X;phase=0;label='Resistance';}
+  else if(mode==='L'){X=omega(f)*(val/1000);I=V/X;phase=-Math.PI/2;label='Inductive reactance';}
+  else{X=1/(omega(f)*(val*1e-6));I=V/X;phase=Math.PI/2;label='Capacitive reactance';}
+  const instI=Math.SQRT2*I*Math.sin(omega(f)*elapsed+phase),instV=Math.SQRT2*V*Math.sin(omega(f)*elapsed),P=mode==='R'?V*I:0;
+  return {metrics:[['Frequency',`${fmt(f,1)} Hz`,'f'],[label,`${fmt(X,2)} Ω`,mode==='R'?'R':mode==='L'?'Xₗ = 2πfL':'X꜀ = 1 / (2πfC)'],['RMS current',`${fmt(I,3)} A`,'I = V / X'],['Phase relation',mode==='R'?'0°':mode==='L'?'−90°':'+90°',mode==='R'?'In phase':mode==='L'?'Current lags':'Current leads']],obs:mode==='R'?`For a pure resistor, current and voltage are in phase. The average power is ${fmt(P,2)} W.`:mode==='L'?'For an ideal inductor, current lags voltage by 90°. Average power over a complete cycle is zero.':'For an ideal capacitor, current leads voltage by 90°. Average power over a complete cycle is zero.',graphValue:instV,currentValue:instI,phase};
+ }
+ if(station==='resonance'){
+  const f=number('lFreq'),V=number('lVoltage'),R=number('lResistance'),L=number('lInductance'),C=number('lCapacitance')*1e-6,d=calcLCR(f,R,L,C,V);
+  return {metrics:[['Resonant frequency',`${fmt(d.f0,2)} Hz`,'f₀ = 1 / (2π√LC)'],['Impedance',`${fmt(d.Z,2)} Ω`,'Z = √(R² + (XL−XC)²)'],['Circuit current',`${fmt(d.I,3)} A`,'I = V / Z'],['Power factor',fmt(d.pf,3),'cos φ = R / Z']],obs:Math.abs(f-d.f0)/d.f0<.035?`The circuit is close to resonance. XL and XC nearly cancel, impedance is close to R and current is near its maximum.`:`The resonant frequency is ${fmt(d.f0,2)} Hz. At resonance, XL = XC, impedance is minimum (Z = R), and current is maximum.`,graphValue:d.I};
+ }
+ if(station==='power'){
+  const f=number('pFreq'),V=number('pVoltage'),R=number('pR'),L=number('pL'),C=number('pC')*1e-6,d=calcLCR(f,R,L,C,V),instP=2*V*d.I*Math.sin(omega(f)*elapsed)*Math.sin(omega(f)*elapsed-d.phi);
+  return {metrics:[['Power factor',fmt(d.pf,3),'cos φ'],['Real power',`${fmt(d.P,2)} W`,'P = VI cos φ'],['Reactive power',`${fmt(d.Q,2)} var`,'Q = VI sin φ'],['Apparent power',`${fmt(d.S,2)} VA`,'S = VI']],obs:d.pf>0.995?'At or very near resonance, the power factor is close to 1 and real power is maximum for the given V and I.':Math.abs(d.pf)<.05?'The circuit is close to purely reactive. Current is nearly wattless and average real power is close to zero.':'The circuit has both resistive and reactive behaviour. Real power depends on the power factor cos φ.',graphValue:instP,details:d};
+ }
+ const vp=number('tVoltage'),np=number('tPrimary'),ns=number('tSecondary'),load=number('tLoad'),eff=number('tEfficiency')/100,vs=vp*ns/np,isec=vs/load,pout=vs*isec,pin=pout/Math.max(eff,.01),ip=pin/vp;
+ return {metrics:[['Secondary voltage',`${fmt(vs,2)} V`,'Vs / Vp = Ns / Np'],['Secondary current',`${fmt(isec,3)} A`,'Is = Vs / Load'],['Primary current',`${fmt(ip,3)} A`,'Pin / Vp'],['Output power',`${fmt(pout,2)} W`,'Pout = Vs × Is']],obs:ns>np?'This is a step-up transformer: secondary voltage is greater than primary voltage. For the same output power, current on the secondary side is lower than it would be at a lower voltage.':ns<np?'This is a step-down transformer: secondary voltage is lower than primary voltage. The secondary current is determined by the connected load.':'Equal turn counts give a 1:1 voltage ratio. Efficiency below 100% means input power is greater than output power.',graphValue:vs,extra:{pin,pout,eff,vs,isec,ip}};
+}
+function updateMetrics(){
+ const d=getModel();d.metrics.forEach((m,i)=>setMetric(i+1,m[0],m[1],m[2]));
+ $(`${station}Observation`).textContent='Observation: '+d.obs;
+ $('graphTitle').textContent=station==='resonance'?'Current vs supply frequency':station==='power'?'Instantaneous power vs time':station==='components'?'Voltage and current waveforms':station==='transformer'?'Primary and secondary AC waveforms':station==='rms'?'Sinusoidal AC voltage vs time':'Generated EMF vs time';
+ if(sampleCounter++%6===0){history.push({time:elapsed,station,metrics:d.metrics.map(m=>m[1])});if(history.length>700)history.shift();}
+ draw();drawGraph();
+}
+function drawGraph(){
+ const w=graph.clientWidth,h=graph.clientHeight;if(!w||!h)return;gctx.clearRect(0,0,w,h);gctx.fillStyle='#fcfefc';gctx.fillRect(0,0,w,h);const left=35,right=w-10,top=10,bottom=h-25,mid=(top+bottom)/2;
+ gctx.strokeStyle='#e3eee5';gctx.lineWidth=1;for(let i=0;i<5;i++){const y=top+i*(bottom-top)/4;gctx.beginPath();gctx.moveTo(left,y);gctx.lineTo(right,y);gctx.stroke();}gctx.strokeStyle='#9cb5a3';gctx.beginPath();gctx.moveTo(left,top);gctx.lineTo(left,bottom);gctx.lineTo(right,bottom);gctx.stroke();
+ if(station==='resonance'){
+  const R=number('lResistance'),L=number('lInductance'),C=number('lCapacitance')*1e-6,V=number('lVoltage'),f0=1/(2*Math.PI*Math.sqrt(L*C)),fMin=Math.max(1,f0*.15),fMax=f0*2.8,points=[];let maxI=0;
+  for(let i=0;i<=180;i++){const f=fMin+(fMax-fMin)*i/180,I=calcLCR(f,R,L,C,V).I;points.push({f,I});maxI=Math.max(maxI,I);}
+  gctx.beginPath();points.forEach((p,i)=>{const x=left+(p.f-fMin)/(fMax-fMin)*(right-left),y=bottom-p.I/(maxI||1)*(bottom-top-10);if(i===0)gctx.moveTo(x,y);else gctx.lineTo(x,y);});gctx.strokeStyle='#16834a';gctx.lineWidth=2.8;gctx.stroke();const f=number('lFreq'),mx=left+clamp((f-fMin)/(fMax-fMin),0,1)*(right-left);gctx.strokeStyle='#d38a26';gctx.setLineDash([4,4]);gctx.beginPath();gctx.moveTo(mx,top);gctx.lineTo(mx,bottom);gctx.stroke();gctx.setLineDash([]);text(gctx,`f₀ ${fmt(f0,1)} Hz`,right-5,top+12,10,'#16834a',700,'right');text(gctx,'Frequency →',right,bottom+19,10,'#647d6c',600,'right');text(gctx,'Current ↑',left+4,top+11,10,'#647d6c',600);return;
+ }
+ let max=1,fn,fn2=null;
+ if(station==='generator'){max=number('gTurns')*number('gB')*number('gArea')*omega(number('gRPM')/60);fn=t=>max*Math.sin(omega(number('gRPM')/60)*t);}
+ else if(station==='rms'){max=number('wPeak');fn=t=>max*Math.sin(omega(number('wFreq'))*t+number('wPhase')*Math.PI/180);}
+ else if(station==='components'){const d=getModel();max=Math.SQRT2*number('cVoltage');fn=t=>max*Math.sin(omega(number('cFreq'))*t);fn2=t=>(d.currentValue||0)*Math.SQRT2*Math.sin(omega(number('cFreq'))*t+(d.phase||0))*Math.max(number('cVoltage')/Math.max(d.currentValue||1,.001),.01);}
+ else if(station==='power'){const d=getModel();max=Math.max(1,2*number('pVoltage')*d.details.I);fn=t=>2*number('pVoltage')*d.details.I*Math.sin(omega(number('pFreq'))*t)*Math.sin(omega(number('pFreq'))*t-d.details.phi);}
+ else{const vp=number('tVoltage'),ratio=number('tSecondary')/number('tPrimary');max=vp*Math.max(1,ratio);fn=t=>vp*Math.SQRT2*Math.sin(omega(50)*t);fn2=t=>vp*ratio*Math.SQRT2*Math.sin(omega(50)*t);}
+ const drawFn=(func,color,scaleFactor=1)=>{gctx.beginPath();for(let i=0;i<=240;i++){const u=i/240,t=elapsed+(u-.5)*(station==='rms'?1/number('wFreq'):station==='components'?1/number('cFreq'):station==='power'?1/number('pFreq'):station==='transformer'?1/50:1/(number('gRPM')/60));const val=func(t)*scaleFactor,y=mid-val/(max||1)*(bottom-top)*.42,x=left+u*(right-left);if(i===0)gctx.moveTo(x,y);else gctx.lineTo(x,y);}gctx.strokeStyle=color;gctx.lineWidth=2.5;gctx.stroke();};
+ drawFn(fn,'#16834a');if(fn2)drawFn(fn2,'#287ac2',station==='components'?Math.max(number('cVoltage')/Math.max(getModel().currentValue||1,.001),.01):1);
+ text(gctx,station==='power'?'p(t) ↑':'Amplitude ↑',left+4,top+11,10,'#647d6c',600);text(gctx,'Time →',right,bottom+19,10,'#647d6c',600,'right');if(station==='components'||station==='transformer'){text(gctx,'Green: voltage',left+6,top+24,9,'#16834a',650);text(gctx,'Blue: current / secondary',left+6,top+36,9,'#287ac2',650);}
+}
+function activateStation(name,scrollToPanel=false){
+ if(!names[name])return;station=name;history=[];sampleCounter=0;
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===`panel-${name}`));
+ document.querySelectorAll('.station-card').forEach(b=>{const active=b.dataset.station===name;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+ $('selectedStationName').textContent=names[name];$('selectedStationSub').textContent=subtitles[name];$('missionText').innerHTML=missions[name];
+ $('stageHint').textContent=({generator:'Change RPM, field strength, coil turns or coil area to alter the generated EMF.',rms:'Adjust peak voltage, frequency and phase. The red dot marks the instantaneous voltage.',components:'Select R, L or C and compare the current waveform with the supply voltage.',resonance:'Adjust L, C, R and frequency. The response graph marks your selected frequency.',power:'Change circuit values to explore power factor and the power triangle.',transformer:'Change primary and secondary turns to create a step-up or step-down transformer.'})[name];
+ $('stageMode').textContent=name==='resonance'?'Series circuit · frequency response':name==='transformer'?'Transformer model · ideal turns ratio':'Interactive model · SI units';updateOutputLabels();updateMetrics();
+ if(scrollToPanel&&window.innerWidth<700)$(`panel-${name}`).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>activateStation(b.dataset.station,true)));
+document.querySelectorAll('.panel input,.panel select').forEach(el=>{el.addEventListener('input',()=>{updateOutputLabels();updateMetrics();});el.addEventListener('change',()=>{updateOutputLabels();updateMetrics();});});
+$('playBtn').addEventListener('click',()=>{playing=!playing;$('playBtn').textContent=playing?'Pause':'Play';});
+$('stepBtn').addEventListener('click',()=>{const f=station==='generator'?number('gRPM')/60:station==='rms'?number('wFreq'):station==='components'?number('cFreq'):station==='resonance'?number('lFreq'):station==='power'?number('pFreq'):50;elapsed+=1/(Math.max(f,1)*24);updateMetrics();});
+$('resetBtn').addEventListener('click',()=>{Object.entries(defaults).forEach(([id,v])=>$(id).value=v);elapsed=0;history=[];sampleCounter=0;playing=true;$('playBtn').textContent='Pause';updateOutputLabels();updateMetrics();});
+$('csvBtn').addEventListener('click',()=>{
+ const rows=[['time_seconds','station','metric_1','metric_2','metric_3','metric_4']];
+ history.forEach(item=>rows.push([fmt(item.time,4),item.station,...item.metrics]));
+ if(rows.length===1){const model=getModel();rows.push([fmt(elapsed,4),station,...model.metrics.map(m=>m[1])]);}
+ const csv=rows.map(row=>row.map(value=>`"${String(value).replaceAll('"','""')}"`).join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`${station}-readings.csv`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+function resizeAll(){fitCanvas(canvas,ctx);fitCanvas(graph,gctx);draw();drawGraph();}
+function animate(timestamp){if(!lastTime)lastTime=timestamp;const dt=Math.min((timestamp-lastTime)/1000,.05);lastTime=timestamp;if(playing)elapsed+=dt;if(timestamp-lastDraw>40){updateMetrics();lastDraw=timestamp;}requestAnimationFrame(animate);}
+updateOutputLabels();activateStation('generator');resizeAll();window.addEventListener('resize',resizeAll);requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
