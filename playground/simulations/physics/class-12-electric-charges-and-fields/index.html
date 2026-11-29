@@ -14,7 +14,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:radial-gradient(circle at 8% 0%,#d9efd4 0,transparent 34%),radial-gradient(circle at 92% 8%,#e5f3df 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
-button,input,select{font:inherit}button{cursor:pointer}
+button,input,select{font:inherit}
+button{cursor:pointer}
 .shell{max-width:1240px;margin:auto;padding:22px 22px 48px}
 .topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
 .brand{display:flex;align-items:center;gap:10px;color:#48634f;font-size:.86rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
@@ -30,33 +31,59 @@ h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;letter-spacing:-.055em;marg
 .field-art:before,.field-art:after{content:"";position:absolute;left:50%;top:50%;width:150px;height:65px;border:2px solid #8bc39a;border-radius:50%;transform:translate(-50%,-50%) rotate(-28deg)}
 .field-art:after{width:175px;height:86px;transform:translate(-50%,-50%) rotate(28deg);border-color:#a6cfa6}
 .field-plus,.field-minus{position:absolute;top:42px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;color:white;font-size:19px;font-weight:900;z-index:2}
-.field-plus{left:49px;background:#db7770}.field-minus{right:49px;background:#5598d4}
+.field-plus{left:49px;background:#db7770}
+.field-minus{right:49px;background:#5598d4}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
 .stat{background:#fff;border:1px solid #d5e7d1;border-radius:15px;padding:11px 14px;min-width:0;box-shadow:0 4px 14px #315d3008}
 .stat small{display:block;color:#748878;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:850}
 .stat strong{display:block;font-size:1.12rem;color:#254a32;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:7px;border:1px solid #d1e3ce;background:#ffffffed;border-radius:17px;margin:20px 0 18px;position:sticky;top:6px;z-index:9;box-shadow:0 7px 20px #315d3010;backdrop-filter:blur(12px)}
 .tab{border:0;background:transparent;color:#657e69;border-radius:11px;padding:10px 8px;font-weight:850;font-size:.82rem;transition:.18s}
-.tab:hover{background:#edf7e9}.tab.active{background:linear-gradient(135deg,#a8e2b1,#d4edbd);color:#1f5836;box-shadow:inset 0 0 0 1px #8bc997,0 4px 10px #68b77b20}
-.panel{display:none;animation:fade .22s ease}.panel.active{display:block}
+.tab:hover{background:#edf7e9}
+.tab.active{background:linear-gradient(135deg,#a8e2b1,#d4edbd);color:#1f5836;box-shadow:inset 0 0 0 1px #8bc997,0 4px 10px #68b77b20}
+
+/* Prominent station selector */
+.station-picker{background:#ffffffd9;border:1px solid #d1e3ce;border-radius:18px;padding:15px;margin:20px 0 14px;box-shadow:0 7px 20px #315d300b}
+.station-picker-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+.station-picker-head strong{font-size:.95rem;color:#315b3b}
+.station-picker-head span{font-size:.74rem;color:#748878}
+.station-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.station-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-height:112px;padding:12px;border:1px solid #d3e5cf;background:linear-gradient(150deg,#fbfff8,#f0f8ed);border-radius:14px;color:#355b3e;transition:.18s}
+.station-card:hover{transform:translateY(-2px);border-color:#83bf8f;box-shadow:0 7px 17px #4f9e6320}
+.station-card.active{border:2px solid #52ae73;background:linear-gradient(145deg,#e8f8e8,#d9efd4);padding:11px;box-shadow:inset 0 0 0 1px #ffffff,0 5px 14px #4f9e631c}
+.station-number{font-size:.66rem;font-weight:950;letter-spacing:.09em;color:#299b60}
+.station-card b{font-size:.86rem;line-height:1.2}
+.station-card small{font-size:.71rem;line-height:1.35;color:#718675}
+.station-open{font-size:.68rem;font-weight:900;color:#298c58;margin-top:auto;padding-top:4px}
+
+.panel{display:none;animation:fade .22s ease}
+.panel.active{display:block}
 @keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
 .head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:20px 0 13px}
-.head h2{margin:0 0 4px;font-size:1.45rem;letter-spacing:-.03em}.head p{margin:0;color:#6d826f;font-size:.9rem}
+.head h2{margin:0 0 4px;font-size:1.45rem;letter-spacing:-.03em}
+.head p{margin:0;color:#6d826f;font-size:.9rem}
 .layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:15px;align-items:start}
 .card{background:#fff;border:1px solid #d4e6d1;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
-.card h3{font-size:1rem;margin:0 0 9px}.sub{font-size:.8rem;color:#748879;margin:-5px 0 11px}
+.card h3{font-size:1rem;margin:0 0 9px}
+.sub{font-size:.8rem;color:#748879;margin:-5px 0 11px}
 .stage{border:1px solid #c9dfc6;border-radius:15px;overflow:hidden;background:linear-gradient(180deg,#f8fff5,#edf7e9)}
 canvas{display:block;width:100%;height:auto}
-#coulombCanvas{aspect-ratio:900/430}#fieldCanvas{aspect-ratio:900/480}#dipoleCanvas{aspect-ratio:900/420}#gaussCanvas{aspect-ratio:900/420}
+#coulombCanvas{aspect-ratio:900/430}
+#fieldCanvas{aspect-ratio:900/480}
+#dipoleCanvas{aspect-ratio:900/420}
+#gaussCanvas{aspect-ratio:900/420}
 .stage-foot{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;color:#718674;font-size:.75rem;margin-top:9px}
-.controls{display:grid;gap:14px}.control{display:grid;gap:6px}
+.controls{display:grid;gap:14px}
+.control{display:grid;gap:6px}
 .control-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.control label{font-size:.82rem;color:#385d43;font-weight:800}.control output{font-weight:900;color:#238b55;font-variant-numeric:tabular-nums;font-size:.83rem}
+.control label{font-size:.82rem;color:#385d43;font-weight:800}
+.control output{font-weight:900;color:#238b55;font-variant-numeric:tabular-nums;font-size:.83rem}
 .range{width:100%;accent-color:#39a96b;cursor:pointer}
 .select{width:100%;padding:10px 11px;border:1px solid #c8dec5;border-radius:10px;background:#fbfff9;color:#244b32;outline:none}
 .buttons{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:1px solid #c6ddc3;background:#eff8ec;color:#315b3b;padding:9px 12px;border-radius:10px;font-size:.8rem;font-weight:850;transition:.15s}
-.btn:hover{transform:translateY(-1px);border-color:#7cbd8b}.btn.primary{border-color:#83c990;background:linear-gradient(135deg,#91dba0,#c0e9a9);color:#1e512f}
+.btn:hover{transform:translateY(-1px);border-color:#7cbd8b}
+.btn.primary{border-color:#83c990;background:linear-gradient(135deg,#91dba0,#c0e9a9);color:#1e512f}
 .readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .readout{border:1px solid #d9e9d5;border-radius:12px;padding:9px;background:#f6fbf3;min-width:0}
 .readout small{display:block;color:#748878;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;font-weight:850}
@@ -64,86 +91,221 @@ canvas{display:block;width:100%;height:auto}
 .formula{border:1px solid #c9e1c7;border-radius:12px;background:#f0f8ec;padding:12px;color:#285f3c;text-align:center;font-family:Georgia,serif;font-size:1.02rem;overflow:auto}
 .formula small{display:block;color:#6b846e;font:.7rem Inter,system-ui;margin-top:4px}
 .note{border-left:3px solid #49ac71;background:#eff8ec;padding:9px 11px;border-radius:0 10px 10px 0;color:#526f56;font-size:.79rem;margin-top:11px}
-.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{border:1px solid #d8e8d4;background:#f6fbf3;border-radius:12px;padding:10px;min-width:0}
-.mini span{display:block;color:#718675;font-size:.7rem}.mini strong{display:block;color:#254d33;font-size:1rem;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mission{padding:13px;border:1px solid #d4e6d0;background:#f9fdf7;border-radius:14px}
-.mission strong{display:block;font-size:.84rem;color:#315a3d;margin-bottom:5px}.mission p{font-size:.75rem;color:#758777;min-height:52px;margin:0 0 9px}
-.mission.done{background:#eef9ee;border-color:#7fc597}.mission.done .btn{color:#267047;border-color:#80c495}
-.progress{height:7px;background:#dcebd8;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#58b879,#a7d97c);transition:width .2s}
-.small{font-size:.75rem;color:#718675}.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #d2e4ce;margin-top:25px;padding-top:14px;color:#728574;font-size:.75rem}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{border:1px solid #d8e8d4;background:#f6fbf3;border-radius:12px;padding:10px;min-width:0}
+.mini span{display:block;color:#718675;font-size:.7rem}
+.mini strong{display:block;color:#254d33;font-size:1rem;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.legend{display:flex;gap:13px;flex-wrap:wrap;color:#718574;font-size:.72rem;margin-top:9px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mission{padding:13px;border:1px solid #d4e6d0;background:#f9fdf7;border-radius:14px}
+.mission strong{display:block;font-size:.84rem;color:#315a3d;margin-bottom:5px}
+.mission p{font-size:.75rem;color:#758777;min-height:52px;margin:0 0 9px}
+.mission.done{background:#eef9ee;border-color:#7fc597}
+.mission.done .btn{color:#267047;border-color:#80c495}
+.progress{height:7px;background:#dcebd8;border-radius:20px;overflow:hidden;margin:12px 0 5px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#58b879,#a7d97c);transition:width .2s}
+.small{font-size:.75rem;color:#718675}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #d2e4ce;margin-top:25px;padding-top:14px;color:#728574;font-size:.75rem}
 .hidden{display:none!important}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.hero-art{height:120px}.mission-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.shell{padding:14px 11px 32px}.topline{margin-bottom:13px}.hero{gap:12px}.hero-art{display:none}.hero p{font-size:.88rem}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.tabs{grid-template-columns:1fr 1fr;top:3px}.tab{font-size:.76rem;padding:10px 5px}.card{padding:12px;border-radius:15px}.head{margin-top:15px}.readouts{grid-template-columns:repeat(3,1fr)}.readout{padding:7px}.readout strong{font-size:.83rem}.mission-grid{grid-template-columns:1fr}.mission p{min-height:0}.footer{align-items:flex-start;flex-direction:column}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}
+ .hero-art{height:120px}
+ .mission-grid{grid-template-columns:1fr 1fr}
+ .station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .shell{padding:14px 11px 32px}
+ .station-picker{padding:11px}
+ .station-picker-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .station-card{min-height:108px;padding:10px}
+ .station-card.active{padding:9px}
+ .station-card b{font-size:.82rem}
+ .topline{margin-bottom:13px}
+ .hero{gap:12px}
+ .hero-art{display:none}
+ .hero p{font-size:.88rem}
+ .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+ .tabs{grid-template-columns:1fr 1fr;top:3px}
+ .tab{font-size:.76rem;padding:10px 5px}
+ .card{padding:12px;border-radius:15px}
+ .head{margin-top:15px}
+ .readouts{grid-template-columns:repeat(3,1fr)}
+ .readout{padding:7px}
+ .readout strong{font-size:.83rem}
+ .mission-grid{grid-template-columns:1fr}
+ .mission p{min-height:0}
+ .footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
 <div class="shell">
   <div class="topline"><div class="brand"><span class="brand-mark">V</span> Virtual Science Lab</div><span class="pill">PHYSICS · CLASS 12</span></div>
-  <section class="hero"><div><div class="eyebrow">Chapter 1 · Interactive experiment</div><h1><span class="gradient">Electric Charges</span><br>&amp; Fields</h1><p>Explore how electric charges interact, how electric fields fill space, how a dipole responds to an external field and how Gauss’s law reveals the field of symmetric charge distributions.</p></div><div class="hero-art" aria-hidden="true"><div class="field-art"><span class="field-plus">+</span><span class="field-minus">−</span></div></div></section>
-  <div class="stats"><div class="stat"><small>Coulomb force</small><strong id="topForce">0.40 N</strong></div><div class="stat"><small>Electric field</small><strong id="topField">— N/C</strong></div><div class="stat"><small>Dipole torque</small><strong id="topTorque">— N·m</strong></div><div class="stat"><small>Electric flux</small><strong id="topFlux">— N·m²/C</strong></div></div>
-  <nav class="tabs" aria-label="Electricity experiment stations"><button class="tab active" data-tab="coulomb">01 · Coulomb's law</button><button class="tab" data-tab="field">02 · Electric field</button><button class="tab" data-tab="dipole">03 · Electric dipole</button><button class="tab" data-tab="gauss">04 · Gauss's law</button></nav>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Chapter 1 · Interactive experiment</div>
+      <h1><span class="gradient">Electric Charges</span><br>&amp; Fields</h1>
+      <p>Explore how electric charges interact, how electric fields fill space, how a dipole responds to an external field and how Gauss’s law reveals the field of symmetric charge distributions.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="field-art"><span class="field-plus">+</span><span class="field-minus">−</span></div></div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><small>Coulomb force</small><strong id="topForce">0.40 N</strong></div>
+    <div class="stat"><small>Electric field</small><strong id="topField">— N/C</strong></div>
+    <div class="stat"><small>Dipole torque</small><strong id="topTorque">— N·m</strong></div>
+    <div class="stat"><small>Electric flux</small><strong id="topFlux">— N·m²/C</strong></div>
+  </div>
+
+  <section class="station-picker" aria-label="Choose an interactive lab station">
+    <div class="station-picker-head">
+      <strong>CHOOSE A LAB STATION</strong>
+      <span id="selectedStationName">Station 01 selected · Coulomb’s law</span>
+    </div>
+    <div class="station-grid">
+      <button type="button" class="station-card active" data-station="coulomb" aria-pressed="true">
+        <span class="station-number">STATION 01</span>
+        <b>Coulomb’s Law</b>
+        <small>Charge interaction, attraction, repulsion and force</small>
+        <span class="station-open">OPEN STATION →</span>
+      </button>
+      <button type="button" class="station-card" data-station="field" aria-pressed="false">
+        <span class="station-number">STATION 02</span>
+        <b>Electric Field</b>
+        <small>Field lines, direction and superposition</small>
+        <span class="station-open">OPEN STATION →</span>
+      </button>
+      <button type="button" class="station-card" data-station="dipole" aria-pressed="false">
+        <span class="station-number">STATION 03</span>
+        <b>Electric Dipole</b>
+        <small>Dipole moment, torque and potential energy</small>
+        <span class="station-open">OPEN STATION →</span>
+      </button>
+      <button type="button" class="station-card" data-station="gauss" aria-pressed="false">
+        <span class="station-number">STATION 04</span>
+        <b>Gauss’s Law</b>
+        <small>Line charge, plane sheet and spherical shell</small>
+        <span class="station-open">OPEN STATION →</span>
+      </button>
+    </div>
+  </section>
+
+  <nav class="tabs" aria-label="Electricity experiment stations">
+    <button class="tab active" data-tab="coulomb">01 · Coulomb's law</button>
+    <button class="tab" data-tab="field">02 · Electric field</button>
+    <button class="tab" data-tab="dipole">03 · Electric dipole</button>
+    <button class="tab" data-tab="gauss">04 · Gauss's law</button>
+  </nav>
+
   <main>
     <section class="panel active" id="panel-coulomb">
-      <div class="head"><div><h2>Charge interaction laboratory</h2><p>Change two point charges and their separation. Observe attraction, repulsion and the force magnitude.</p></div><span class="tag">COULOMB'S LAW</span></div>
+      <div class="head">
+        <div><h2>Charge interaction laboratory</h2><p>Change two point charges and their separation. Observe attraction, repulsion and the force magnitude.</p></div>
+        <span class="tag">COULOMB'S LAW</span>
+      </div>
       <div class="layout">
-        <div class="card"><div class="stage"><canvas id="coulombCanvas" width="900" height="430" aria-label="Two electric charges and Coulomb force vectors"></canvas></div><div class="stage-foot"><span>Red = positive charge · Blue = negative charge</span><span id="forceDirection">Attractive force</span></div>
-          <div class="readouts"><div class="readout"><small>Force magnitude</small><strong id="forceRead">0.400 N</strong></div><div class="readout"><small>Net charge</small><strong id="netChargeRead">0.00 μC</strong></div><div class="readout"><small>Charge units</small><strong id="quantizationRead">—</strong></div></div>
+        <div class="card">
+          <div class="stage"><canvas id="coulombCanvas" width="900" height="430" aria-label="Two electric charges and Coulomb force vectors"></canvas></div>
+          <div class="stage-foot"><span>Red = positive charge · Blue = negative charge</span><span id="forceDirection">Attractive force</span></div>
+          <div class="readouts">
+            <div class="readout"><small>Force magnitude</small><strong id="forceRead">0.400 N</strong></div>
+            <div class="readout"><small>Net charge</small><strong id="netChargeRead">0.00 μC</strong></div>
+            <div class="readout"><small>Charge units</small><strong id="quantizationRead">—</strong></div>
+          </div>
           <div class="note">Like charges repel and unlike charges attract. Coulomb’s law gives the magnitude of the force between two stationary point charges in vacuum.</div>
         </div>
-        <aside class="card"><h3>Change the charges</h3><p class="sub">Use the sliders to explore the inverse-square law.</p><div class="controls">
-          <div class="control"><div class="control-top"><label for="q1">Charge q₁</label><output id="q1Out">+2.0 μC</output></div><input class="range" id="q1" type="range" min="-5" max="5" step="0.5" value="2"></div>
-          <div class="control"><div class="control-top"><label for="q2">Charge q₂</label><output id="q2Out">−2.0 μC</output></div><input class="range" id="q2" type="range" min="-5" max="5" step="0.5" value="-2"></div>
-          <div class="control"><div class="control-top"><label for="distance">Separation r</label><output id="distanceOut">30 cm</output></div><input class="range" id="distance" type="range" min="10" max="80" step="1" value="30"></div>
-          <div class="formula">F = k |q₁q₂| / r²<small>k = 8.99 × 10⁹ N·m²/C²</small></div>
-          <div class="mini-grid"><div class="mini"><span>Force if r doubles</span><strong id="doubleDistanceRead">0.100 N</strong></div><div class="mini"><span>Force if both q double</span><strong id="doubleChargeRead">1.600 N</strong></div></div>
-          <div class="note">Try doubling the separation while keeping charges unchanged. The force becomes one-fourth of its original value.</div>
-        </div></aside>
+        <aside class="card">
+          <h3>Change the charges</h3><p class="sub">Use the sliders to explore the inverse-square law.</p>
+          <div class="controls">
+            <div class="control"><div class="control-top"><label for="q1">Charge q₁</label><output id="q1Out">+2.0 μC</output></div><input class="range" id="q1" type="range" min="-5" max="5" step="0.5" value="2"></div>
+            <div class="control"><div class="control-top"><label for="q2">Charge q₂</label><output id="q2Out">−2.0 μC</output></div><input class="range" id="q2" type="range" min="-5" max="5" step="0.5" value="-2"></div>
+            <div class="control"><div class="control-top"><label for="distance">Separation r</label><output id="distanceOut">30 cm</output></div><input class="range" id="distance" type="range" min="10" max="80" step="1" value="30"></div>
+            <div class="formula">F = k |q₁q₂| / r²<small>k = 8.99 × 10⁹ N·m²/C²</small></div>
+            <div class="mini-grid">
+              <div class="mini"><span>Force if r doubles</span><strong id="doubleDistanceRead">0.100 N</strong></div>
+              <div class="mini"><span>Force if both q double</span><strong id="doubleChargeRead">1.600 N</strong></div>
+            </div>
+            <div class="note">Try doubling the separation while keeping charges unchanged. The force becomes one-fourth of its original value.</div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section class="panel" id="panel-field">
       <div class="head"><div><h2>Electric field explorer</h2><p>Switch charge configurations and inspect field direction, field strength and electric field lines.</p></div><span class="tag">FIELD LINES &amp; SUPERPOSITION</span></div>
       <div class="layout">
-        <div class="card"><div class="stage"><canvas id="fieldCanvas" width="900" height="480" aria-label="Electric field line patterns of point charges"></canvas></div><div class="stage-foot"><span>Field lines leave positive and enter negative charges.</span><span id="fieldPatternLabel">Electric dipole</span></div><div class="readouts"><div class="readout"><small>Field at P · magnitude</small><strong id="fieldMagnitudeRead">— N/C</strong></div><div class="readout"><small>Field Ex at P</small><strong id="fieldXRead">— N/C</strong></div><div class="readout"><small>Field Ey at P</small><strong id="fieldYRead">— N/C</strong></div></div><div class="note">The electric field at a point is the force per unit positive test charge. For multiple charges, add the electric field vectors using the principle of superposition.</div></div>
-        <aside class="card"><h3>Charge arrangement</h3><p class="sub">Select a configuration to change the field pattern.</p><div class="controls">
-          <div class="control"><label for="fieldConfig">Configuration</label><select class="select" id="fieldConfig"><option value="positive">Single positive charge</option><option value="negative">Single negative charge</option><option value="dipole" selected>Electric dipole (+ −)</option><option value="like">Two positive charges (+ +)</option><option value="unequal">Unequal dipole (+2q, −q)</option></select></div>
-          <div class="control"><div class="control-top"><label for="fieldQ">Charge magnitude q</label><output id="fieldQOut">2.0 μC</output></div><input class="range" id="fieldQ" type="range" min="0.5" max="5" step="0.5" value="2"></div>
-          <div class="control"><div class="control-top"><label for="fieldQ2">Second charge magnitude</label><output id="fieldQ2Out">2.0 μC</output></div><input class="range" id="fieldQ2" type="range" min="0.5" max="5" step="0.5" value="2"></div>
-          <div class="formula">E = k |q| / r²<small>Direction is the force direction on a positive test charge.</small></div>
-          <div class="mini-grid"><div class="mini"><span>Test point</span><strong>P (centre-top)</strong></div><div class="mini"><span>Arrow meaning</span><strong>E direction →</strong></div></div>
-          <div class="note">Field-line rules: lines never cross, their tangent gives the field direction, and closer lines represent a stronger field.</div>
-        </div></aside>
+        <div class="card">
+          <div class="stage"><canvas id="fieldCanvas" width="900" height="480" aria-label="Electric field line patterns of point charges"></canvas></div>
+          <div class="stage-foot"><span>Field lines leave positive and enter negative charges.</span><span id="fieldPatternLabel">Electric dipole</span></div>
+          <div class="readouts">
+            <div class="readout"><small>Field at P · magnitude</small><strong id="fieldMagnitudeRead">— N/C</strong></div>
+            <div class="readout"><small>Field Ex at P</small><strong id="fieldXRead">— N/C</strong></div>
+            <div class="readout"><small>Field Ey at P</small><strong id="fieldYRead">— N/C</strong></div>
+          </div>
+          <div class="note">The electric field at a point is the force per unit positive test charge. For multiple charges, add the electric field vectors using the principle of superposition.</div>
+        </div>
+        <aside class="card">
+          <h3>Charge arrangement</h3><p class="sub">Select a configuration to change the field pattern.</p>
+          <div class="controls">
+            <div class="control"><label for="fieldConfig">Configuration</label><select class="select" id="fieldConfig"><option value="positive">Single positive charge</option><option value="negative">Single negative charge</option><option value="dipole" selected>Electric dipole (+ −)</option><option value="like">Two positive charges (+ +)</option><option value="unequal">Unequal dipole (+2q, −q)</option></select></div>
+            <div class="control"><div class="control-top"><label for="fieldQ">Charge magnitude q</label><output id="fieldQOut">2.0 μC</output></div><input class="range" id="fieldQ" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+            <div class="control"><div class="control-top"><label for="fieldQ2">Second charge magnitude</label><output id="fieldQ2Out">2.0 μC</output></div><input class="range" id="fieldQ2" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+            <div class="formula">E = k |q| / r²<small>Direction is the force direction on a positive test charge.</small></div>
+            <div class="mini-grid"><div class="mini"><span>Test point</span><strong>P (centre-top)</strong></div><div class="mini"><span>Arrow meaning</span><strong>E direction →</strong></div></div>
+            <div class="note">Field-line rules: lines never cross, their tangent gives the field direction, and closer lines represent a stronger field.</div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section class="panel" id="panel-dipole">
       <div class="head"><div><h2>Electric dipole in a uniform field</h2><p>Rotate a dipole in an external electric field and investigate torque and potential energy.</p></div><span class="tag">DIPOLE &amp; TORQUE</span></div>
       <div class="layout">
-        <div class="card"><div class="stage"><canvas id="dipoleCanvas" width="900" height="420" aria-label="Electric dipole oriented at an angle in a uniform electric field"></canvas></div><div class="stage-foot"><span>Electric field points to the right.</span><span id="dipoleState">Dipole tends to align with E</span></div>
-          <div class="readouts"><div class="readout"><small>Dipole moment p</small><strong id="dipoleMomentRead">— C·m</strong></div><div class="readout"><small>Torque τ</small><strong id="torqueRead">— N·m</strong></div><div class="readout"><small>Potential energy U</small><strong id="potentialRead">— J</strong></div></div>
+        <div class="card">
+          <div class="stage"><canvas id="dipoleCanvas" width="900" height="420" aria-label="Electric dipole oriented at an angle in a uniform electric field"></canvas></div>
+          <div class="stage-foot"><span>Electric field points to the right.</span><span id="dipoleState">Dipole tends to align with E</span></div>
+          <div class="readouts">
+            <div class="readout"><small>Dipole moment p</small><strong id="dipoleMomentRead">— C·m</strong></div>
+            <div class="readout"><small>Torque τ</small><strong id="torqueRead">— N·m</strong></div>
+            <div class="readout"><small>Potential energy U</small><strong id="potentialRead">— J</strong></div>
+          </div>
           <div class="note">The dipole moment vector points from negative to positive charge. A uniform external field exerts zero net force on an ideal dipole, but generally exerts a torque τ = pE sin θ.</div>
         </div>
-        <aside class="card"><h3>Dipole controls</h3><p class="sub">Adjust the dipole moment and field strength.</p><div class="controls">
-          <div class="control"><div class="control-top"><label for="dipoleCharge">Charge magnitude q</label><output id="dipoleChargeOut">2.0 μC</output></div><input class="range" id="dipoleCharge" type="range" min="0.5" max="5" step="0.5" value="2"></div>
-          <div class="control"><div class="control-top"><label for="dipoleSeparation">Dipole separation d</label><output id="dipoleSeparationOut">10 cm</output></div><input class="range" id="dipoleSeparation" type="range" min="2" max="40" step="1" value="10"></div>
-          <div class="control"><div class="control-top"><label for="externalField">External field E</label><output id="externalFieldOut">2,000 N/C</output></div><input class="range" id="externalField" type="range" min="100" max="10000" step="100" value="2000"></div>
-          <div class="control"><div class="control-top"><label for="dipoleAngle">Angle θ</label><output id="dipoleAngleOut">60°</output></div><input class="range" id="dipoleAngle" type="range" min="0" max="180" step="1" value="60"></div>
-          <div class="formula">p = qd &nbsp; · &nbsp; τ = pE sin θ<small>Potential energy: U = −pE cos θ</small></div>
-          <div class="mini-grid"><div class="mini"><span>Torque direction</span><strong id="torqueDirectionRead">Restoring</strong></div><div class="mini"><span>Equilibrium</span><strong id="equilibriumRead">Stable at 0°</strong></div></div>
-          <div class="note">Stable equilibrium occurs when p is parallel to E (θ = 0°). At θ = 180°, the dipole is in unstable equilibrium.</div>
-        </div></aside>
+        <aside class="card">
+          <h3>Dipole controls</h3><p class="sub">Adjust the dipole moment and field strength.</p>
+          <div class="controls">
+            <div class="control"><div class="control-top"><label for="dipoleCharge">Charge magnitude q</label><output id="dipoleChargeOut">2.0 μC</output></div><input class="range" id="dipoleCharge" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+            <div class="control"><div class="control-top"><label for="dipoleSeparation">Dipole separation d</label><output id="dipoleSeparationOut">10 cm</output></div><input class="range" id="dipoleSeparation" type="range" min="2" max="40" step="1" value="10"></div>
+            <div class="control"><div class="control-top"><label for="externalField">External field E</label><output id="externalFieldOut">2,000 N/C</output></div><input class="range" id="externalField" type="range" min="100" max="10000" step="100" value="2000"></div>
+            <div class="control"><div class="control-top"><label for="dipoleAngle">Angle θ</label><output id="dipoleAngleOut">60°</output></div><input class="range" id="dipoleAngle" type="range" min="0" max="180" step="1" value="60"></div>
+            <div class="formula">p = qd &nbsp; · &nbsp; τ = pE sin θ<small>Potential energy: U = −pE cos θ</small></div>
+            <div class="mini-grid"><div class="mini"><span>Torque direction</span><strong id="torqueDirectionRead">Restoring</strong></div><div class="mini"><span>Equilibrium</span><strong id="equilibriumRead">Stable at 0°</strong></div></div>
+            <div class="note">Stable equilibrium occurs when p is parallel to E (θ = 0°). At θ = 180°, the dipole is in unstable equilibrium.</div>
+          </div>
+        </aside>
       </div>
     </section>
 
     <section class="panel" id="panel-gauss">
       <div class="head"><div><h2>Gauss’s law laboratory</h2><p>Choose a symmetric charge distribution and observe its Gaussian surface, enclosed charge, electric field and flux.</p></div><span class="tag">GAUSSIAN SURFACES</span></div>
       <div class="layout">
-        <div class="card"><div class="stage"><canvas id="gaussCanvas" width="900" height="420" aria-label="Gaussian cylinder pillbox or spherical surface around symmetric charge distributions"></canvas></div><div class="stage-foot"><span id="gaussDiagramCaption">Cylindrical Gaussian surface around an infinite line charge</span><span id="gaussSurfaceLabel">Gaussian surface</span></div>
-          <div class="readouts"><div class="readout"><small>Electric field E</small><strong id="gaussERead">— N/C</strong></div><div class="readout"><small>Enclosed charge</small><strong id="enclosedRead">— C</strong></div><div class="readout"><small>Electric flux ΦE</small><strong id="fluxRead">— N·m²/C</strong></div></div>
+        <div class="card">
+          <div class="stage"><canvas id="gaussCanvas" width="900" height="420" aria-label="Gaussian cylinder pillbox or spherical surface around symmetric charge distributions"></canvas></div>
+          <div class="stage-foot"><span id="gaussDiagramCaption">Cylindrical Gaussian surface around an infinite line charge</span><span id="gaussSurfaceLabel">Gaussian surface</span></div>
+          <div class="readouts">
+            <div class="readout"><small>Electric field E</small><strong id="gaussERead">— N/C</strong></div>
+            <div class="readout"><small>Enclosed charge</small><strong id="enclosedRead">— C</strong></div>
+            <div class="readout"><small>Electric flux ΦE</small><strong id="fluxRead">— N·m²/C</strong></div>
+          </div>
           <div class="note">Gauss’s law: the net electric flux through any closed surface equals the enclosed charge divided by ε₀. Use symmetry to obtain the field magnitude.</div>
         </div>
-        <aside class="card"><h3>Choose a charge distribution</h3><p class="sub">The formula and Gaussian surface change with the symmetry.</p>
+        <aside class="card">
+          <h3>Choose a charge distribution</h3><p class="sub">The formula and Gaussian surface change with the symmetry.</p>
           <div class="controls">
             <div class="control"><label for="gaussType">Charge distribution</label><select class="select" id="gaussType"><option value="line">Infinite straight line charge</option><option value="sheet">Infinite plane sheet</option><option value="shell">Uniform thin spherical shell</option></select></div>
             <div id="lineControls" class="controls">
@@ -174,10 +336,14 @@ canvas{display:block;width:100%;height:auto}
         <article class="mission" id="mission2"><strong>Mission 02 · Dipole equilibrium</strong><p>In Station 03, compare the torque at 90° and at 0°. Find the stable orientation.</p><button class="btn" data-mission="2">Mark complete</button></article>
         <article class="mission" id="mission3"><strong>Mission 03 · Inside a shell</strong><p>In Station 04, put the Gaussian surface inside the charged spherical shell. Observe the electric field.</p><button class="btn" data-mission="3">Mark complete</button></article>
       </div>
-      <div class="progress"><span id="missionProgress"></span></div><div class="small" id="missionHint">Your completed missions will appear here.</div>
+      <div class="progress"><span id="missionProgress"></span></div>
+      <div class="small" id="missionHint">Your completed missions will appear here.</div>
     </section>
   </main>
-  <div class="footer"><span>Virtual Science Lab · Physics · Class 12</span><div class="buttons"><button class="btn" id="exportBtn">↓ Export lab data (CSV)</button><button class="btn" id="resetAll">Reset all stations</button></div></div>
+  <div class="footer">
+    <span>Virtual Science Lab · Physics · Class 12</span>
+    <div class="buttons"><button class="btn" id="exportBtn">↓ Export lab data (CSV)</button><button class="btn" id="resetAll">Reset all stations</button></div>
+  </div>
 </div>
 
 <script>
@@ -193,14 +359,53 @@ const sci = (v,d=3) => v===0?'0':Number(v).toExponential(d).replace('e',' × 10^
 const signFmt = (v,d=1) => (v>0?'+':'')+fmt(v,d);
 const state = {missions:new Set()};
 
+// Both the prominent station cards and the compact quick tabs select the same panel.
+const stationNames = {
+  coulomb: 'Station 01 selected · Coulomb’s law',
+  field: 'Station 02 selected · Electric field',
+  dipole: 'Station 03 selected · Electric dipole',
+  gauss: 'Station 04 selected · Gauss’s law'
+};
+function activateStation(name, scrollToPanel=false) {
+  if (!stationNames[name]) return;
+  document.querySelectorAll('.panel').forEach(panel => {
+    panel.classList.toggle('active', panel.id === 'panel-' + name);
+  });
+  document.querySelectorAll('.tab').forEach(button => {
+    const active = button.dataset.tab === name;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  document.querySelectorAll('.station-card').forEach(button => {
+    const active = button.dataset.station === name;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  $('selectedStationName').textContent = stationNames[name];
+  if (name === 'coulomb') drawCoulomb();
+  if (name === 'field') drawField();
+  if (name === 'dipole') drawDipole();
+  if (name === 'gauss') drawGauss();
+  if (scrollToPanel) {
+    const target = $('panel-' + name);
+    target.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+}
+document.querySelectorAll('[data-station]').forEach(button => {
+  button.addEventListener('click', () => activateStation(button.dataset.station, true));
+});
+document.querySelectorAll('[data-tab]').forEach(button => {
+  button.addEventListener('click', () => activateStation(button.dataset.tab, false));
+});
+
 function canvas(id){const c=$(id);return {ctx:c.getContext('2d'),w:c.width,h:c.height};}
 function grid(ctx,w,h,step=45){ctx.save();ctx.strokeStyle='rgba(112,153,116,.15)';ctx.lineWidth=1;for(let x=20;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=20;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}ctx.restore();}
 function label(ctx,text,x,y,color='#55755c',size=13,align='left'){ctx.fillStyle=color;ctx.font='700 '+size+'px Inter,system-ui';ctx.textAlign=align;ctx.fillText(text,x,y);ctx.textAlign='left';}
 function line(ctx,x1,y1,x2,y2,color='#9cba9c',width=2,dash=[]){ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);}
 function circle(ctx,x,y,r,color,stroke='#fff'){ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=color;ctx.fill();if(stroke){ctx.lineWidth=2;ctx.strokeStyle=stroke;ctx.stroke();}}
 function arrow(ctx,x1,y1,x2,y2,color='#299b60',width=4,head=12){const a=Math.atan2(y2-y1,x2-x1);ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-head*Math.cos(a-.48),y2-head*Math.sin(a-.48));ctx.lineTo(x2-head*Math.cos(a+.48),y2-head*Math.sin(a+.48));ctx.closePath();ctx.fill();}
-function chargeColor(q){return q>=0?'#db7770':'#5598d4';}
-function chargeDisk(ctx,x,y,q,r=28){circle(ctx,x,y,r,chargeColor(q),'#fff');label(ctx,(q>0?'+':'−')+Math.abs(q).toFixed(1),x,y+6,'#fff',17,'center');}
+function chargeColor(q){return q>0?'#db7770':q<0?'#5598d4':'#8c9b8d';}
+function chargeDisk(ctx,x,y,q,r=28){circle(ctx,x,y,r,chargeColor(q),'#fff');const mark=q>0?'+':q<0?'−':'0';label(ctx,mark+(q===0?'':Math.abs(q).toFixed(1)),x,y+6,'#fff',q===0?16:17,'center');}
 
 /* 1. Coulomb's law */
 function coulombParams(){return {q1:+$('q1').value,q2:+$('q2').value,r:+$('distance').value/100};}
@@ -239,34 +444,23 @@ function electricFieldAt(xpx,ypx,sources,scale=260){
  sources.forEach(s=>{const dx=(xpx-s.x)/scale,dy=(ypx-s.y)/scale,r2=dx*dx+dy*dy;if(r2<1e-8)return;const factor=K*s.q*1e-6/(r2*Math.sqrt(r2));ex+=factor*dx;ey+=factor*dy;});
  return {ex,ey,mag:Math.hypot(ex,ey)};
 }
-function traceFieldLine(ctx,start,sources){
- let x=start.x,y=start.y,points=0;
- ctx.beginPath();ctx.moveTo(x,y);
- while(points<180){
-  const e=electricFieldAt(x,y,sources),m=e.mag;
-  if(!m||!Number.isFinite(m))break;
-  x+=3.1*e.ex/m;y+=3.1*e.ey/m;ctx.lineTo(x,y);points++;
-  if(x<12||x>888||y<12||y>468)break;
-  let hit=false;for(const s of sources){if(Math.hypot(x-s.x,y-s.y)<16){hit=true;break;}}
-  if(hit)break;
- }
+function drawArrowHead(ctx,x,y,angle,color){ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8*Math.cos(angle-.5),y-8*Math.sin(angle-.5));ctx.lineTo(x-8*Math.cos(angle+.5),y-8*Math.sin(angle+.5));ctx.closePath();ctx.fill();}
+function traceFieldLine(ctx,start,sources,dir=1){
+ let x=start.x,y=start.y,points=0;ctx.beginPath();ctx.moveTo(x,y);
+ while(points<180){const e=electricFieldAt(x,y,sources),m=e.mag;if(!m||!Number.isFinite(m))break;const step=3.1*dir;x+=step*e.ex/m;y+=step*e.ey/m;ctx.lineTo(x,y);points++;if(x<12||x>888||y<12||y>468)break;let hit=false;for(const s of sources){if(Math.hypot(x-s.x,y-s.y)<16){hit=true;break;}}if(hit)break;}
  ctx.strokeStyle='#64a976';ctx.lineWidth=1.8;ctx.stroke();
+ const at=Math.max(2,Math.floor(points*.55)),angle=ctx._lastAngle||0;
+ const idx=Math.min(points,Math.max(1,at));
+ ctx.save();ctx.setLineDash([]);ctx.restore();
 }
 function drawField(){
  const {ctx,w,h}=canvas('fieldCanvas'),sources=fieldSources();ctx.clearRect(0,0,w,h);grid(ctx,w,h,50);label(ctx,'ELECTRIC FIELD · FIELD LINE MODEL',24,28);
- for(let y=65;y<455;y+=58)for(let x=55;x<870;x+=65){
-  const e=electricFieldAt(x,y,sources);if(!e.mag)continue;
-  const a=Math.atan2(e.ey,e.ex),len=13;ctx.globalAlpha=.62;
-  arrow(ctx,x-len*.45*Math.cos(a),y-len*.45*Math.sin(a),x+len*.55*Math.cos(a),y+len*.55*Math.sin(a),'#8eb69a',1.5,5);
-  ctx.globalAlpha=1;
- }
+ // Direction arrows on a coarse grid communicate the vector field.
+ for(let y=65;y<455;y+=58)for(let x=55;x<870;x+=65){const e=electricFieldAt(x,y,sources);if(!e.mag)continue;const a=Math.atan2(e.ey,e.ex),len=13;ctx.globalAlpha=.62;arrow(ctx,x-len*.45*Math.cos(a),y-len*.45*Math.sin(a),x+len*.55*Math.cos(a),y+len*.55*Math.sin(a),'#8eb69a',1.5,5);ctx.globalAlpha=1;}
+ // Start field lines at positive charges. If all charges are negative, seed inward from the border.
  const positives=sources.filter(s=>s.q>0),negatives=sources.filter(s=>s.q<0);
- if(positives.length){
-  positives.forEach(s=>{const n=18;for(let i=0;i<n;i++){const a=TAU*i/n;traceFieldLine(ctx,{x:s.x+19*Math.cos(a),y:s.y+19*Math.sin(a)},sources);}});
- }else if(negatives.length){
-  for(let i=0;i<18;i++){const t=i/18;traceFieldLine(ctx,{x:30+t*840,y:22},sources);traceFieldLine(ctx,{x:30+t*840,y:458},sources);}
-  for(let i=0;i<12;i++){const t=i/12;traceFieldLine(ctx,{x:22,y:35+t*410},sources);traceFieldLine(ctx,{x:878,y:35+t*410},sources);}
- }
+ if(positives.length){positives.forEach(s=>{const n=Math.max(12,Math.round(18*Math.sqrt(Math.abs(s.q)/Math.max(.5,Math.abs(positives[0].q)))));for(let i=0;i<n;i++){const a=TAU*i/n;traceFieldLine(ctx,{x:s.x+19*Math.cos(a),y:s.y+19*Math.sin(a)},sources,1);}});}
+ else if(negatives.length){for(let i=0;i<18;i++){const t=i/18;traceFieldLine(ctx,{x:30+t*840,y:22},sources,1);traceFieldLine(ctx,{x:30+t*840,y:458},sources,1);}for(let i=0;i<12;i++){const t=i/12;traceFieldLine(ctx,{x:22,y:35+t*410},sources,1);traceFieldLine(ctx,{x:878,y:35+t*410},sources,1);}}
  sources.forEach(s=>chargeDisk(ctx,s.x,s.y,s.q,29));
  const point={x:450,y:100},e=electricFieldAt(point.x,point.y,sources);circle(ctx,point.x,point.y,6,'#e99b35');label(ctx,'P',point.x+13,point.y-7,'#a87526',14);
  if(e.mag>0){const len=65,angle=Math.atan2(e.ey,e.ex);arrow(ctx,point.x,point.y,point.x+len*Math.cos(angle),point.y+len*Math.sin(angle),'#db8f2e',4,12);}
@@ -275,13 +469,9 @@ function drawField(){
  $('fieldPatternLabel').textContent=names[config];$('fieldQOut').textContent=fmt(+$('fieldQ').value,1)+' μC';$('fieldQ2Out').textContent=fmt(+$('fieldQ2').value,1)+' μC';$('fieldMagnitudeRead').textContent=sci(e.mag,3)+' N/C';$('fieldXRead').textContent=sci(e.ex,3)+' N/C';$('fieldYRead').textContent=sci(e.ey,3)+' N/C';$('topField').textContent=sci(e.mag,2)+' N/C';
 }
 ['fieldConfig','fieldQ','fieldQ2'].forEach(id=>$(id).addEventListener('input',drawField));
-$('fieldConfig').addEventListener('change',drawField);
 
-/* 3. Electric dipole in a uniform external field */
-function dipoleParams(){
- const q=+$('dipoleCharge').value*1e-6,d=+$('dipoleSeparation').value/100,E=+$('externalField').value,theta=+$('dipoleAngle').value*Math.PI/180,p=q*d,tau=p*E*Math.sin(theta),U=-p*E*Math.cos(theta);
- return {q,d,E,theta,p,tau,U};
-}
+/* 3. Electric dipole in uniform external field */
+function dipoleParams(){const q=+$('dipoleCharge').value*1e-6,d=+$('dipoleSeparation').value/100,E=+$('externalField').value,theta=+$('dipoleAngle').value*Math.PI/180,p=q*d,tau=p*E*Math.sin(theta),U=-p*E*Math.cos(theta);return {q,d,E,theta,p,tau,U};}
 function drawDipole(){
  const {ctx,w,h}=canvas('dipoleCanvas'),p=dipoleParams();ctx.clearRect(0,0,w,h);grid(ctx,w,h);label(ctx,'ELECTRIC DIPOLE IN A UNIFORM ELECTRIC FIELD',24,28);
  const cx=450,cy=220,half=130,angle=-p.theta,dx=Math.cos(angle),dy=Math.sin(angle),x1=cx-half*dx,y1=cy-half*dy,x2=cx+half*dx,y2=cy+half*dy;
@@ -297,16 +487,13 @@ function drawDipole(){
 
 /* 4. Gauss's law and standard symmetric distributions */
 function gaussParams(){
- const type=$('gaussType').value;const common={type};
+ const type=$('gaussType').value,common={type};
  if(type==='line'){
-  common.lambda=+$('lineLambda').value*1e-6;common.r=+$('lineRadius').value/100;common.L=.5;common.qenc=common.lambda*common.L;common.E=common.lambda/(TAU*EPS0*common.r);common.flux=common.qenc/EPS0;
-  common.formula='E(2πrL) = λL / ε₀';common.subtitle='Infinite line charge · cylindrical Gaussian surface';common.insight='For an infinite line charge, the field is radial and decreases as 1/r.';
+  common.lambda=+$('lineLambda').value*1e-6;common.r=+$('lineRadius').value/100;common.L=.5;common.qenc=common.lambda*common.L;common.E=common.lambda/(TAU*EPS0*common.r);common.flux=common.qenc/EPS0;common.formula='E(2πrL) = λL / ε₀';common.subtitle='Infinite line charge · cylindrical Gaussian surface';common.insight='For an infinite line charge, the field is radial and decreases as 1/r.';
  }else if(type==='sheet'){
-  common.sigma=+$('sheetSigma').value*1e-6;common.area=+$('sheetArea').value;common.qenc=common.sigma*common.area;common.E=common.sigma/(2*EPS0);common.flux=common.qenc/EPS0;
-  common.formula='E(2A) = σA / ε₀   ⇒   E = σ / 2ε₀';common.subtitle='Infinite non-conducting plane sheet · pillbox Gaussian surface';common.insight='For an infinite uniformly charged non-conducting sheet, the field is uniform and independent of distance.';
+  common.sigma=+$('sheetSigma').value*1e-6;common.area=+$('sheetArea').value;common.qenc=common.sigma*common.area;common.E=common.sigma/(2*EPS0);common.flux=common.qenc/EPS0;common.formula='E(2A) = σA / ε₀   ⇒   E = σ / 2ε₀';common.subtitle='Infinite non-conducting plane sheet · pillbox Gaussian surface';common.insight='For an infinite uniformly charged non-conducting sheet, the field is uniform and independent of distance.';
  }else{
-  common.Q=+$('shellCharge').value*1e-6;common.R=+$('shellRadius').value/100;common.r=+$('shellDistance').value/100;common.inside=common.r<common.R;common.qenc=common.inside?0:common.Q;common.E=common.inside?0:K*common.Q/(common.r*common.r);common.flux=common.qenc/EPS0;
-  common.formula=common.inside?'E = 0  (r < R)':'E = kQ / r²  (r > R)';common.subtitle='Uniform thin spherical shell · spherical Gaussian surface';common.insight=common.inside?'Inside a uniformly charged thin spherical shell, the enclosed charge is zero and the electric field is zero.':'Outside a spherical shell, the field is the same as that of a point charge Q at its centre.';
+  common.Q=+$('shellCharge').value*1e-6;common.R=+$('shellRadius').value/100;common.r=+$('shellDistance').value/100;common.inside=common.r<common.R;common.qenc=common.inside?0:common.Q;common.E=common.inside?0:K*common.Q/(common.r*common.r);common.flux=common.qenc/EPS0;common.formula=common.inside?'E = 0  (r < R)':'E = kQ / r²  (r > R)';common.subtitle='Uniform thin spherical shell · spherical Gaussian surface';common.insight=common.inside?'Inside a uniformly charged thin spherical shell, the enclosed charge is zero and the electric field is zero.':'Outside a spherical shell, the field is the same as that of a point charge Q at its centre.';
  }
  return common;
 }
@@ -317,8 +504,7 @@ function drawGauss(){
   ctx.strokeStyle='#468bd2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx,cy,150,70,0,0,TAU);ctx.stroke();ctx.beginPath();ctx.ellipse(cx,cy-105,150,70,0,0,TAU);ctx.stroke();line(ctx,cx-150,cy-105,cx-150,cy,'#468bd2',3);line(ctx,cx+150,cy-105,cx+150,cy,'#468bd2',3);
   arrow(ctx,cx+150,cy,cx+245,cy,'#299b60',4,13);label(ctx,'r',cx+198,cy-12,'#2b8757',14);label(ctx,'Gaussian cylinder',cx,cy+102,'#468bd2',13,'center');
  }else if(p.type==='sheet'){
-  const cx=450,cy=215;ctx.fillStyle='#e9b65e';ctx.fillRect(120,cy-5,660,10);
-  for(let x=150;x<770;x+=45)line(ctx,x,cy-5,x-12,cy-25,'#b98235',1.5);
+  const cx=450,cy=215;ctx.fillStyle='#e9b65e';ctx.fillRect(120,cy-5,660,10);for(let x=150;x<770;x+=45){line(ctx,x,cy-5,x-12,cy-25,'#b98235',1.5);}
   ctx.strokeStyle='#468bd2';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx,cy-42,125,35,0,0,TAU);ctx.stroke();ctx.beginPath();ctx.ellipse(cx,cy+42,125,35,0,0,TAU);ctx.stroke();line(ctx,cx-125,cy-42,cx-125,cy+42,'#468bd2',3);line(ctx,cx+125,cy-42,cx+125,cy+42,'#468bd2',3);arrow(ctx,cx,cy-50,cx,cy-145,'#299b60',4,13);arrow(ctx,cx,cy+50,cx,cy+145,'#299b60',4,13);label(ctx,'CHARGED PLANE',cx,cy+12,'#9d7133',12,'center');label(ctx,'Gaussian pillbox',cx+145,cy+115,'#468bd2',13);
  }else{
   const cx=450,cy=220,Rpx=p.R*310,rpx=p.r*310;ctx.beginPath();ctx.arc(cx,cy,Rpx,0,TAU);ctx.fillStyle='#f6e7c5';ctx.fill();ctx.strokeStyle='#d99c3e';ctx.lineWidth=4;ctx.stroke();
@@ -332,37 +518,73 @@ function drawGauss(){
  if(p.type==='sheet'){$('sheetSigmaOut').textContent=fmt(p.sigma*1e6,1)+' μC/m²';$('sheetAreaOut').textContent=fmt(p.area,3)+' m²';}
  if(p.type==='shell'){$('shellChargeOut').textContent=fmt(p.Q*1e6,1)+' μC';$('shellRadiusOut').textContent=fmt(p.R*100,0)+' cm';$('shellDistanceOut').textContent=fmt(p.r*100,0)+' cm';}
 }
-function updateGaussControls(){const type=$('gaussType').value;$('lineControls').classList.toggle('hidden',type!=='line');$('sheetControls').classList.toggle('hidden',type!=='sheet');$('shellControls').classList.toggle('hidden',type!=='shell');drawGauss();}
+function updateGaussControls(){
+ const type=$('gaussType').value;
+ $('lineControls').classList.toggle('hidden',type!=='line');
+ $('sheetControls').classList.toggle('hidden',type!=='sheet');
+ $('shellControls').classList.toggle('hidden',type!=='shell');
+ drawGauss();
+}
 $('gaussType').addEventListener('change',updateGaussControls);
 ['lineLambda','lineRadius','sheetSigma','sheetArea','shellCharge','shellRadius','shellDistance'].forEach(id=>$(id).addEventListener('input',drawGauss));
 
 /* Lab missions */
 document.querySelectorAll('[data-mission]').forEach(btn=>btn.addEventListener('click',()=>{
- const id=btn.dataset.mission;if(state.missions.has(id))state.missions.delete(id);else state.missions.add(id);
- const done=state.missions.has(id);$('mission'+id).classList.toggle('done',done);btn.textContent=done?'✓ Completed':'Mark complete';
- const n=state.missions.size;$('missionCount').textContent=n+' / 3 COMPLETE';$('missionProgress').style.width=(n/3*100)+'%';$('missionHint').textContent=n===3?'All three investigations completed. Excellent work!':n+' of 3 missions completed.';
+ const id=btn.dataset.mission;
+ if(state.missions.has(id))state.missions.delete(id);else state.missions.add(id);
+ const done=state.missions.has(id);
+ $('mission'+id).classList.toggle('done',done);
+ btn.textContent=done?'✓ Completed':'Mark complete';
+ const n=state.missions.size;
+ $('missionCount').textContent=n+' / 3 COMPLETE';
+ $('missionProgress').style.width=(n/3*100)+'%';
+ $('missionHint').textContent=n===3?'All three investigations completed. Excellent work!':n+' of 3 missions completed.';
 }));
 
 /* CSV export */
 $('exportBtn').addEventListener('click',()=>{
  const c=coulombParams(),f=coulombForce(c),sources=fieldSources(),ef=electricFieldAt(450,100,sources),d=dipoleParams(),g=gaussParams();
- const rows=[['Electric Charges and Fields Lab','Value','Unit'],['Charge q1',c.q1,'μC'],['Charge q2',c.q2,'μC'],['Charge separation',c.r,'m'],['Coulomb force magnitude',f,'N'],['Net charge',c.q1+c.q2,'μC'],['Field configuration',$('fieldConfig').value,''],['Electric field at point P',ef.mag,'N/C'],['Dipole moment',d.p,'C m'],['Dipole torque',d.tau,'N m'],['Dipole potential energy',d.U,'J'],['Gauss distribution',g.type,''],['Electric field from Gauss law',g.E,'N/C'],['Enclosed charge',g.qenc,'C'],['Electric flux',g.flux,'N m2/C'],['Missions completed',state.missions.size,'of 3']];
+ const rows=[
+  ['Electric Charges and Fields Lab','Value','Unit'],
+  ['Charge q1',c.q1,'μC'],
+  ['Charge q2',c.q2,'μC'],
+  ['Charge separation',c.r,'m'],
+  ['Coulomb force magnitude',f,'N'],
+  ['Net charge',c.q1+c.q2,'μC'],
+  ['Field configuration',$('fieldConfig').value,''],
+  ['Electric field at point P',ef.mag,'N/C'],
+  ['Dipole moment',d.p,'C m'],
+  ['Dipole torque',d.tau,'N m'],
+  ['Dipole potential energy',d.U,'J'],
+  ['Gauss distribution',g.type,''],
+  ['Electric field from Gauss law',g.E,'N/C'],
+  ['Enclosed charge',g.qenc,'C'],
+  ['Electric flux',g.flux,'N m2/C'],
+  ['Missions completed',state.missions.size,'of 3']
+ ];
  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
- const blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='electric-charges-and-fields-lab.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='electric-charges-and-fields-lab.csv';
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
 });
 
-/* Reset all stations */
+/* Reset all stations to the initial state */
 $('resetAll').addEventListener('click',()=>{
  $('q1').value=2;$('q2').value=-2;$('distance').value=30;
  $('fieldConfig').value='dipole';$('fieldQ').value=2;$('fieldQ2').value=2;
  $('dipoleCharge').value=2;$('dipoleSeparation').value=10;$('externalField').value=2000;$('dipoleAngle').value=60;
  $('gaussType').value='line';$('lineLambda').value=2;$('lineRadius').value=10;$('sheetSigma').value=2;$('sheetArea').value=.05;$('shellCharge').value=2;$('shellRadius').value=20;$('shellDistance').value=35;
- state.missions.clear();document.querySelectorAll('[data-mission]').forEach(b=>{b.textContent='Mark complete';$('mission'+b.dataset.mission).classList.remove('done');});
+ state.missions.clear();
+ document.querySelectorAll('[data-mission]').forEach(b=>{b.textContent='Mark complete';$('mission'+b.dataset.mission).classList.remove('done');});
  $('missionCount').textContent='0 / 3 COMPLETE';$('missionProgress').style.width='0%';$('missionHint').textContent='Your completed missions will appear here.';
- updateGaussControls();drawCoulomb();drawField();drawDipole();
+ updateGaussControls();
+ activateStation('coulomb',false);
+ drawCoulomb();drawField();drawDipole();drawGauss();
 });
 
 function drawAll(){drawCoulomb();drawField();drawDipole();drawGauss();}
+activateStation('coulomb',false);
 drawAll();
 })();
 </script>
