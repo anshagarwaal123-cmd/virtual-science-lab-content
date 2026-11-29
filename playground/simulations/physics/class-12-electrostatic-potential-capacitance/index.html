@@ -1,0 +1,704 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#edf7e9">
+<title>Electrostatic Potential and Capacitance | Virtual Science Lab</title>
+<script id="experiment-metadata" type="application/json">
+{"id":"class-12-electrostatic-potential-capacitance","title":"Electrostatic Potential and Capacitance","class":"12","chapter":"Electrostatic Potential and Capacitance","chapterNumber":2,"description":"Explore electric potential, equipotential surfaces, potential energy and work, conductors and dielectrics, parallel-plate capacitance, dielectric insertion, capacitor combinations and stored energy through interactive simulations."}
+</script>
+<style>
+:root{--bg:#edf7e9;--panel:#fff;--soft:#f6fbf3;--line:#d2e5ce;--ink:#203e2b;--muted:#687f6d;--green:#299b60;--blue:#428bd2;--orange:#e99b35;--purple:#8b70c9;--red:#db6868;--shadow:0 9px 28px rgba(44,91,53,.09);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(circle at 8% 0%,#d9efd4 0,transparent 34%),radial-gradient(circle at 92% 8%,#e5f3df 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.shell{max-width:1240px;margin:auto;padding:22px 22px 48px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;color:#48634f;font-size:.86rem;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.brand-mark{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#a9e4ad,#55bd7d);display:grid;place-items:center;color:#16472b;font-weight:950;box-shadow:0 5px 16px #48a96830}
+.pill,.tag{border:1px solid #c9dfc6;background:#f7fcf4;color:#4e6c52;padding:7px 11px;border-radius:999px;font-size:.73rem;font-weight:850;white-space:nowrap}
+.hero{display:grid;grid-template-columns:1.4fr .6fr;align-items:center;gap:18px;margin:6px 0 20px}
+.eyebrow{font-size:.76rem;color:#258e56;letter-spacing:.16em;text-transform:uppercase;font-weight:900;margin-bottom:9px}
+h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.02;letter-spacing:-.055em;margin:0 0 13px}
+.gradient{background:linear-gradient(90deg,#244b31,#29995c 55%,#75b55e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#607968;max-width:720px}
+.hero-art{height:155px;border:1px solid #c9dfc6;border-radius:23px;background:linear-gradient(145deg,#fbfff8,#e1f2dc);position:relative;overflow:hidden;display:grid;place-items:center}
+.cap-art{position:relative;width:190px;height:112px}
+.cap-plate{position:absolute;top:8px;bottom:8px;width:9px;background:#559e70;border-radius:5px;box-shadow:0 0 0 5px #559e701b}
+.cap-plate.left{left:42px}.cap-plate.right{right:42px}
+.cap-line{position:absolute;left:56px;right:56px;top:19px;bottom:19px;border-top:2px dashed #8bc39a;border-bottom:2px dashed #8bc39a}
+.cap-dot{position:absolute;width:9px;height:9px;border-radius:50%;background:#e7a03a;box-shadow:0 0 0 4px #e7a03a23;animation:drift 2.7s ease-in-out infinite alternate}
+.cap-dot.d1{left:72px;top:31px}.cap-dot.d2{right:74px;bottom:28px;animation-delay:-1.1s}.cap-dot.d3{left:104px;bottom:24px;animation-delay:-.5s}
+@keyframes drift{to{transform:translateY(19px)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:20px 0}
+.stat{background:#fff;border:1px solid #d5e7d1;border-radius:15px;padding:11px 14px;min-width:0;box-shadow:0 4px 14px #315d3008}
+.stat small{display:block;color:#748878;font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;font-weight:850}
+.stat strong{display:block;font-size:1.12rem;color:#254a32;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.station-picker{background:#ffffffdc;border:1px solid #d1e3ce;border-radius:18px;padding:15px;margin:20px 0 14px;box-shadow:0 7px 20px #315d300b}
+.station-picker-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+.station-picker-head strong{font-size:.95rem;color:#315b3b}
+.station-picker-head span{font-size:.74rem;color:#748878}
+.station-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.station-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-height:112px;padding:12px;border:1px solid #d3e5cf;background:linear-gradient(150deg,#fbfff8,#f0f8ed);border-radius:14px;color:#355b3e;transition:.18s}
+.station-card:hover{transform:translateY(-2px);border-color:#83bf8f;box-shadow:0 7px 17px #4f9e6320}
+.station-card.active{border:2px solid #52ae73;background:linear-gradient(145deg,#e8f8e8,#d9efd4);padding:11px;box-shadow:inset 0 0 0 1px #fff,0 5px 14px #4f9e631c}
+.station-number{font-size:.66rem;font-weight:950;letter-spacing:.09em;color:#299b60}
+.station-card b{font-size:.86rem;line-height:1.2}
+.station-card small{font-size:.71rem;line-height:1.35;color:#718675}
+.station-open{font-size:.68rem;font-weight:900;color:#298c58;margin-top:auto;padding-top:4px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:7px;border:1px solid #d1e3ce;background:#ffffffed;border-radius:17px;margin:20px 0 18px;position:sticky;top:6px;z-index:9;box-shadow:0 7px 20px #315d3010;backdrop-filter:blur(12px)}
+.tab{border:0;background:transparent;color:#657e69;border-radius:11px;padding:10px 8px;font-weight:850;font-size:.82rem;transition:.18s}
+.tab:hover{background:#edf7e9}
+.tab.active{background:linear-gradient(135deg,#a8e2b1,#d4edbd);color:#1f5836;box-shadow:inset 0 0 0 1px #8bc997,0 4px 10px #68b77b20}
+.panel{display:none;animation:fade .22s ease}
+.panel.active{display:block}
+@keyframes fade{from{opacity:.45;transform:translateY(4px)}to{opacity:1;transform:none}}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:20px 0 13px}
+.head h2{margin:0 0 4px;font-size:1.45rem;letter-spacing:-.03em}
+.head p{margin:0;color:#6d826f;font-size:.9rem}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr);gap:15px;align-items:start}
+.card{background:#fff;border:1px solid #d4e6d1;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:1rem;margin:0 0 9px}
+.sub{font-size:.8rem;color:#748879;margin:-5px 0 11px}
+.stage{border:1px solid #c9dfc6;border-radius:15px;overflow:hidden;background:linear-gradient(180deg,#f8fff5,#edf7e9)}
+canvas{display:block;width:100%;height:auto}
+#potentialCanvas{aspect-ratio:900/480}
+#energyCanvas{aspect-ratio:900/420}
+#capacitorCanvas{aspect-ratio:900/430}
+#networkCanvas{aspect-ratio:900/400}
+.stage-foot{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;color:#718674;font-size:.75rem;margin-top:9px}
+.controls{display:grid;gap:14px}
+.control{display:grid;gap:6px}
+.control-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.control label{font-size:.82rem;color:#385d43;font-weight:800}
+.control output{font-weight:900;color:#238b55;font-variant-numeric:tabular-nums;font-size:.83rem}
+.range{width:100%;accent-color:#39a96b;cursor:pointer}
+.select{width:100%;padding:10px 11px;border:1px solid #c8dec5;border-radius:10px;background:#fbfff9;color:#244b32;outline:none}
+.buttons{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid #c6ddc3;background:#eff8ec;color:#315b3b;padding:9px 12px;border-radius:10px;font-size:.8rem;font-weight:850;transition:.15s}
+.btn:hover{transform:translateY(-1px);border-color:#7cbd8b}
+.btn.primary{border-color:#83c990;background:linear-gradient(135deg,#91dba0,#c0e9a9);color:#1e512f}
+.btn.open-lab{border:0;background:linear-gradient(135deg,#319d63,#62bd79);color:#fff;padding:11px 17px;box-shadow:0 6px 16px #299b6030}
+.readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.readout{border:1px solid #d9e9d5;border-radius:12px;padding:9px;background:#f6fbf3;min-width:0}
+.readout small{display:block;color:#748878;font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;font-weight:850}
+.readout strong{display:block;font-size:.96rem;color:#254d33;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.formula{border:1px solid #c9e1c7;border-radius:12px;background:#f0f8ec;padding:12px;color:#285f3c;text-align:center;font-family:Georgia,serif;font-size:1.02rem;overflow:auto}
+.formula small{display:block;color:#6b846e;font:.7rem Inter,system-ui;margin-top:4px}
+.note{border-left:3px solid #49ac71;background:#eff8ec;padding:9px 11px;border-radius:0 10px 10px 0;color:#526f56;font-size:.79rem;margin-top:11px}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mini{border:1px solid #d8e8d4;background:#f6fbf3;border-radius:12px;padding:10px;min-width:0}
+.mini span{display:block;color:#718675;font-size:.7rem}
+.mini strong{display:block;color:#254d33;font-size:1rem;margin-top:3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.legend{display:flex;gap:13px;flex-wrap:wrap;color:#718574;font-size:.72rem;margin-top:9px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.switch-row{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#526d59;font-size:.8rem}
+.switch{appearance:none;width:39px;height:22px;border-radius:20px;background:#c8d9c7;position:relative;cursor:pointer;flex:none}
+.switch:before{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.18s}
+.switch:checked{background:#41ad70}
+.switch:checked:before{transform:translateX(17px)}
+.mission-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mission{padding:13px;border:1px solid #d4e6d0;background:#f9fdf7;border-radius:14px}
+.mission strong{display:block;font-size:.84rem;color:#315a3d;margin-bottom:5px}
+.mission p{font-size:.75rem;color:#758777;min-height:52px;margin:0 0 9px}
+.mission.done{background:#eef9ee;border-color:#7fc597}
+.mission.done .btn{color:#267047;border-color:#80c495}
+.progress{height:7px;background:#dcebd8;border-radius:20px;overflow:hidden;margin:12px 0 5px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#58b879,#a7d97c);transition:width .2s}
+.small{font-size:.75rem;color:#718675}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #d2e4ce;margin-top:25px;padding-top:14px;color:#728574;font-size:.75rem}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .layout{grid-template-columns:1fr}
+ .hero{grid-template-columns:1fr}
+ .hero-art{height:120px}
+ .mission-grid{grid-template-columns:1fr 1fr}
+ .station-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+ .shell{padding:14px 11px 32px}
+ .station-picker{padding:11px}
+ .station-picker-head{align-items:flex-start;flex-direction:column;gap:3px}
+ .station-card{min-height:108px;padding:10px}
+ .station-card.active{padding:9px}
+ .station-card b{font-size:.82rem}
+ .topline{margin-bottom:13px}
+ .hero{gap:12px}
+ .hero-art{display:none}
+ .hero p{font-size:.88rem}
+ .stats{grid-template-columns:repeat(2,1fr);gap:8px}
+ .tabs{grid-template-columns:1fr 1fr;top:3px}
+ .tab{font-size:.76rem;padding:10px 5px}
+ .card{padding:12px;border-radius:15px}
+ .head{margin-top:15px}
+ .readouts{grid-template-columns:repeat(3,1fr)}
+ .readout{padding:7px}
+ .readout strong{font-size:.82rem}
+ .mission-grid{grid-template-columns:1fr}
+ .mission p{min-height:0}
+ .footer{align-items:flex-start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topline"><div class="brand"><span class="brand-mark">V</span> Virtual Science Lab</div><span class="pill">PHYSICS · CLASS 12</span></div>
+  <section class="hero">
+    <div><div class="eyebrow">Chapter 2 · Interactive experiment</div><h1><span class="gradient">Electrostatic Potential</span><br>&amp; Capacitance</h1><p>Explore electric potential maps, move charges through an electric field, insert dielectrics into capacitors and build series or parallel capacitor networks.</p></div>
+    <div class="hero-art" aria-hidden="true"><div class="cap-art"><span class="cap-plate left"></span><span class="cap-plate right"></span><span class="cap-line"></span><i class="cap-dot d1"></i><i class="cap-dot d2"></i><i class="cap-dot d3"></i></div></div>
+  </section>
+  <div class="stats">
+    <div class="stat"><small>Potential at probe</small><strong id="topPotential">— kV</strong></div>
+    <div class="stat"><small>Potential energy</small><strong id="topEnergy">— mJ</strong></div>
+    <div class="stat"><small>Capacitance</small><strong id="topCapacitance">— nF</strong></div>
+    <div class="stat"><small>Stored energy</small><strong id="topStoredEnergy">— μJ</strong></div>
+  </div>
+
+  <section class="station-picker" aria-label="Choose an interactive lab station">
+    <div class="station-picker-head"><strong>CHOOSE A LAB STATION</strong><span id="selectedStationName">Station 01 selected · Potential & equipotential</span></div>
+    <div class="station-grid">
+      <button type="button" class="station-card active" data-station="potential" aria-pressed="true"><span class="station-number">STATION 01</span><b>Potential Explorer</b><small>Point charges, equipotential maps and field probe</small><span class="station-open">OPEN STATION →</span></button>
+      <button type="button" class="station-card" data-station="energy" aria-pressed="false"><span class="station-number">STATION 02</span><b>Potential Energy</b><small>Work done, potential energy and charge movement</small><span class="station-open">OPEN STATION →</span></button>
+      <button type="button" class="station-card" data-station="capacitor" aria-pressed="false"><span class="station-number">STATION 03</span><b>Capacitor Lab</b><small>Parallel plates, dielectric and isolated battery modes</small><span class="station-open">OPEN STATION →</span></button>
+      <button type="button" class="station-card" data-station="network" aria-pressed="false"><span class="station-number">STATION 04</span><b>Capacitor Networks</b><small>Series, parallel and energy stored</small><span class="station-open">OPEN STATION →</span></button>
+    </div>
+  </section>
+  <nav class="tabs" aria-label="Electrostatic potential experiment stations">
+    <button class="tab active" data-tab="potential">01 · Potential</button><button class="tab" data-tab="energy">02 · Potential energy</button><button class="tab" data-tab="capacitor">03 · Capacitor</button><button class="tab" data-tab="network">04 · Networks</button>
+  </nav>
+
+  <main>
+    <!-- STATION 1 -->
+    <section class="panel active" id="panel-potential">
+      <div class="head"><div><h2>Electric potential & equipotential explorer</h2><p>Change the source-charge arrangement and move the probe around the electric potential map.</p></div><span class="tag">POTENTIAL MAP</span></div>
+      <div class="layout">
+        <div class="card">
+          <div class="stage"><canvas id="potentialCanvas" width="900" height="480" aria-label="Equipotential contour map around electric point charges"></canvas></div>
+          <div class="stage-foot"><span>Equipotential contours · potential in kV</span><span id="potentialPattern">Electric dipole</span></div>
+          <div class="legend"><span><i class="dot" style="background:#d47d68"></i>Positive potential</span><span><i class="dot" style="background:#568fc5"></i>Negative potential</span><span><i class="dot" style="background:#df9c3a"></i>Probe point</span></div>
+          <div class="readouts"><div class="readout"><small>Potential V at P</small><strong id="potentialRead">— kV</strong></div><div class="readout"><small>Field magnitude</small><strong id="potentialFieldRead">— N/C</strong></div><div class="readout"><small>Field direction</small><strong id="potentialDirectionRead">—</strong></div></div>
+          <div class="note">Electric potential is scalar. Contributions from several source charges add algebraically. Equipotential surfaces are everywhere perpendicular to electric field lines.</div>
+        </div>
+        <aside class="card">
+          <h3>Source charges & probe</h3><p class="sub">Move the probe using x and y controls.</p>
+          <div class="controls">
+            <div class="control"><label for="potentialConfig">Charge configuration</label><select class="select" id="potentialConfig"><option value="single">Single positive charge</option><option value="negative">Single negative charge</option><option value="dipole" selected>Electric dipole (+q, −q)</option><option value="like">Two positive charges (+q, +q)</option><option value="system">Unequal system (+2q, −q)</option></select></div>
+            <div class="control"><div class="control-top"><label for="potentialCharge">Charge magnitude q</label><output id="potentialChargeOut">2.0 μC</output></div><input class="range" id="potentialCharge" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+            <div class="control"><div class="control-top"><label for="potentialCharge2">Second charge magnitude</label><output id="potentialCharge2Out">2.0 μC</output></div><input class="range" id="potentialCharge2" type="range" min="0.5" max="5" step="0.5" value="2"></div>
+            <div class="control"><div class="control-top"><label for="probeX">Probe x position</label><output id="probeXOut">0.0 m</output></div><input class="range" id="probeX" type="range" min="-2.5" max="2.5" step="0.1" value="0"></div>
+            <div class="control"><div class="control-top"><label for="probeY">Probe y position</label><output id="probeYOut">1.0 m</output></div><input class="range" id="probeY" type="range" min="-1.8" max="1.8" step="0.1" value="1"></div>
+            <div class="formula">V = k Σ(qᵢ / rᵢ)<small>Potential due to a system of point charges</small></div>
+            <div class="mini-grid"><div class="mini"><span>Potential per unit charge</span><strong>1 V = 1 J/C</strong></div><div class="mini"><span>Field-potential link</span><strong>Eₓ = −dV/dx</strong></div></div>
+            <button class="btn" id="potentialReset">↺ Reset probe</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STATION 2 -->
+    <section class="panel" id="panel-energy">
+      <div class="head"><div><h2>Potential energy & work done</h2><p>Move a test charge between two positions in the potential of a source charge.</p></div><span class="tag">WORK & ENERGY</span></div>
+      <div class="layout">
+        <div class="card">
+          <div class="stage"><canvas id="energyCanvas" width="900" height="420" aria-label="Test charge moving between two positions around a source charge"></canvas></div>
+          <div class="stage-foot"><span>Source charge fixed · test charge moved from A to B</span><span id="movementStatus">Path A → B</span></div>
+          <div class="readouts"><div class="readout"><small>Potential at A</small><strong id="vaRead">— kV</strong></div><div class="readout"><small>Potential at B</small><strong id="vbRead">— kV</strong></div><div class="readout"><small>Change in energy ΔU</small><strong id="deltaURead">— mJ</strong></div></div>
+          <div class="note">For a slow move by an external agent, W<sub>external</sub> = ΔU. The work done by the electric field is W<sub>field</sub> = −ΔU.</div>
+        </div>
+        <aside class="card">
+          <h3>Move the test charge</h3><p class="sub">The source charge remains fixed at the origin.</p>
+          <div class="controls">
+            <div class="control"><div class="control-top"><label for="sourceQ">Source charge Q</label><output id="sourceQOut">+3.0 μC</output></div><input class="range" id="sourceQ" type="range" min="-8" max="8" step="0.5" value="3"></div>
+            <div class="control"><div class="control-top"><label for="testQ">Test charge q</label><output id="testQOut">+2.0 μC</output></div><input class="range" id="testQ" type="range" min="-5" max="5" step="0.5" value="2"></div>
+            <div class="control"><div class="control-top"><label for="distanceA">Initial distance rₐ</label><output id="distanceAOut">0.50 m</output></div><input class="range" id="distanceA" type="range" min="0.2" max="2.5" step="0.05" value="0.5"></div>
+            <div class="control"><div class="control-top"><label for="distanceB">Final distance rᵦ</label><output id="distanceBOut">1.20 m</output></div><input class="range" id="distanceB" type="range" min="0.2" max="2.5" step="0.05" value="1.2"></div>
+            <div class="formula">U = kQq / r <small>Potential energy of two point charges</small></div>
+            <div class="mini-grid"><div class="mini"><span>External work</span><strong id="externalWorkRead">— mJ</strong></div><div class="mini"><span>Work by field</span><strong id="fieldWorkRead">— mJ</strong></div><div class="mini"><span>Energy at A</span><strong id="uaRead">— mJ</strong></div><div class="mini"><span>Energy at B</span><strong id="ubRead">— mJ</strong></div></div>
+            <div class="buttons"><button class="btn primary" id="moveChargeBtn">▶ Animate A → B</button><button class="btn" id="resetMoveBtn">↺ Reset position</button></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STATION 3 -->
+    <section class="panel" id="panel-capacitor">
+      <div class="head"><div><h2>Parallel-plate capacitor & dielectric</h2><p>Change plate area, separation, dielectric constant and battery connection.</p></div><span class="tag">CAPACITANCE</span></div>
+      <div class="layout">
+        <div class="card">
+          <div class="stage"><canvas id="capacitorCanvas" width="900" height="430" aria-label="Parallel plate capacitor with electric field lines and inserted dielectric"></canvas></div>
+          <div class="stage-foot"><span>Green dots: induced bound charges in the dielectric</span><span id="capacitorModeLabel">Battery connected · V fixed</span></div>
+          <div class="readouts"><div class="readout"><small>Capacitance C</small><strong id="capCRead">— nF</strong></div><div class="readout"><small>Charge Q</small><strong id="capQRead">— μC</strong></div><div class="readout"><small>Electric field E</small><strong id="capERead">— kV/m</strong></div></div>
+          <div class="readouts"><div class="readout"><small>Potential difference</small><strong id="capVRead">— V</strong></div><div class="readout"><small>Stored energy</small><strong id="capURead">— μJ</strong></div><div class="readout"><small>Relative permittivity</small><strong id="capKRead">—</strong></div></div>
+          <div class="note" id="dielectricNote">With the battery connected, the potential difference is fixed. Inserting a dielectric increases capacitance and charge.</div>
+        </div>
+        <aside class="card">
+          <h3>Capacitor controls</h3><p class="sub">Explore the effect of geometry and dielectric material.</p>
+          <div class="controls">
+            <div class="control"><label for="capacitorMode">Connection mode</label><select class="select" id="capacitorMode"><option value="battery">Battery connected · fixed voltage</option><option value="isolated">Battery disconnected · fixed charge</option></select></div>
+            <div class="control"><div class="control-top"><label for="plateArea">Plate area A</label><output id="plateAreaOut">100 cm²</output></div><input class="range" id="plateArea" type="range" min="25" max="400" step="5" value="100"></div>
+            <div class="control"><div class="control-top"><label for="plateGap">Plate separation d</label><output id="plateGapOut">2.0 mm</output></div><input class="range" id="plateGap" type="range" min="0.5" max="10" step="0.1" value="2"></div>
+            <div class="control"><div class="control-top"><label for="dielectricK">Dielectric constant K</label><output id="dielectricKOut">4.0</output></div><input class="range" id="dielectricK" type="range" min="1" max="8" step="0.5" value="4"></div>
+            <div class="control"><div class="control-top"><label for="batteryVoltage">Charging voltage V₀</label><output id="batteryVoltageOut">100 V</output></div><input class="range" id="batteryVoltage" type="range" min="10" max="300" step="5" value="100"></div>
+            <div class="formula">C = K ε₀ A / d <small>Parallel-plate capacitor, neglecting edge effects</small></div>
+            <div class="mini-grid"><div class="mini"><span>Energy formula</span><strong>U = ½CV²</strong></div><div class="mini"><span>Charge formula</span><strong>Q = CV</strong></div></div>
+            <div class="note">An ideal dielectric polarises in the electric field. In battery-connected mode, V is fixed; in isolated mode, Q is fixed.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STATION 4 -->
+    <section class="panel" id="panel-network">
+      <div class="head"><div><h2>Capacitor combinations laboratory</h2><p>Build a three-capacitor network in series or parallel and compare equivalent capacitance, charge and voltage.</p></div><span class="tag">SERIES & PARALLEL</span></div>
+      <div class="layout">
+        <div class="card">
+          <div class="stage"><canvas id="networkCanvas" width="900" height="400" aria-label="Three capacitors connected in series or parallel to a voltage source"></canvas></div>
+          <div class="stage-foot"><span id="networkDiagramLabel">Three capacitors connected in series</span><span id="networkStatus">Ideal capacitor model</span></div>
+          <div class="readouts"><div class="readout"><small>Equivalent C</small><strong id="eqCRead">— μF</strong></div><div class="readout"><small>Total charge</small><strong id="eqQRead">— μC</strong></div><div class="readout"><small>Total energy</small><strong id="eqURead">— mJ</strong></div></div>
+          <div class="note" id="networkRule">In series, the same charge magnitude appears on each capacitor. The equivalent capacitance is smaller than the smallest individual capacitor.</div>
+        </div>
+        <aside class="card">
+          <h3>Network controls</h3><p class="sub">Change the capacitances and applied voltage.</p>
+          <div class="controls">
+            <div class="control"><label for="networkType">Connection</label><select class="select" id="networkType"><option value="series">Series combination</option><option value="parallel">Parallel combination</option></select></div>
+            <div class="control"><div class="control-top"><label for="c1">Capacitor C₁</label><output id="c1Out">2.0 μF</output></div><input class="range" id="c1" type="range" min="0.5" max="10" step="0.5" value="2"></div>
+            <div class="control"><div class="control-top"><label for="c2">Capacitor C₂</label><output id="c2Out">4.0 μF</output></div><input class="range" id="c2" type="range" min="0.5" max="10" step="0.5" value="4"></div>
+            <div class="control"><div class="control-top"><label for="c3">Capacitor C₃</label><output id="c3Out">6.0 μF</output></div><input class="range" id="c3" type="range" min="0.5" max="10" step="0.5" value="6"></div>
+            <div class="control"><div class="control-top"><label for="networkVoltage">Supply voltage</label><output id="networkVoltageOut">12 V</output></div><input class="range" id="networkVoltage" type="range" min="2" max="50" step="1" value="12"></div>
+            <div class="formula" id="networkFormula">1/Ceq = 1/C₁ + 1/C₂ + 1/C₃ <small>Series combination</small></div>
+            <div class="mini-grid"><div class="mini"><span>V₁ · V₂ · V₃</span><strong id="networkVoltagesRead">—</strong></div><div class="mini"><span>Q₁ · Q₂ · Q₃</span><strong id="networkChargesRead">—</strong></div></div>
+            <button class="btn" id="networkReset">↺ Reset values</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section style="margin-top:24px">
+      <div class="head"><div><h2>Lab missions</h2><p>Try these investigations and mark them complete.</p></div><span class="tag" id="missionCount">0 / 3 COMPLETE</span></div>
+      <div class="mission-grid">
+        <article class="mission" id="mission1"><strong>Mission 01 · Equipotential surfaces</strong><p>In Station 01, move the probe around a single charge. Find positions with the same potential.</p><button class="btn" data-mission="1">Mark complete</button></article>
+        <article class="mission" id="mission2"><strong>Mission 02 · Isolated capacitor</strong><p>In Station 03, disconnect the battery and increase the dielectric constant. Observe what happens to voltage and stored energy.</p><button class="btn" data-mission="2">Mark complete</button></article>
+        <article class="mission" id="mission3"><strong>Mission 03 · Compare networks</strong><p>In Station 04, use the same capacitor values in series and parallel. Compare the equivalent capacitances.</p><button class="btn" data-mission="3">Mark complete</button></article>
+      </div>
+      <div class="progress"><span id="missionProgress"></span></div><div class="small" id="missionHint">Your completed missions will appear here.</div>
+    </section>
+  </main>
+
+  <div class="footer"><span>Virtual Science Lab · Physics · Class 12</span><div class="buttons"><button class="btn" id="exportBtn">↓ Export lab data (CSV)</button><button class="btn" id="resetAll">Reset all stations</button><button class="btn open-lab" id="openLab">Open Lab ↗</button></div></div>
+</div>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const K = 8.9875517923e9;
+const EPS0 = 8.8541878128e-12;
+const TAU = 2*Math.PI;
+const fmt = (v,d=2) => Number.isFinite(v)?Number(v).toFixed(d):'—';
+const sci = (v,d=2) => !Number.isFinite(v)?'—':v===0?'0':Number(v).toExponential(d).replace('e',' × 10^');
+const state = {missions:new Set(),moveProgress:0,moveAnimating:false,lastFrame:0};
+
+const stationNames={
+ potential:'Station 01 selected · Potential & equipotential',
+ energy:'Station 02 selected · Potential energy',
+ capacitor:'Station 03 selected · Parallel-plate capacitor',
+ network:'Station 04 selected · Capacitor networks'
+};
+
+function activateStation(name,scroll=false){
+ if(!stationNames[name])return;
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+ document.querySelectorAll('.tab').forEach(b=>{
+  const on=b.dataset.tab===name;
+  b.classList.toggle('active',on);
+  b.setAttribute('aria-pressed',String(on));
+ });
+ document.querySelectorAll('.station-card').forEach(b=>{
+  const on=b.dataset.station===name;
+  b.classList.toggle('active',on);
+  b.setAttribute('aria-pressed',String(on));
+ });
+ $('selectedStationName').textContent=stationNames[name];
+ ({potential:drawPotential,energy:drawEnergy,capacitor:drawCapacitor,network:drawNetwork}[name])();
+ if(scroll)$('panel-'+name).scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+document.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>activateStation(b.dataset.station,true)));
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>activateStation(b.dataset.tab,false)));
+
+function canvas(id){const c=$(id);return {ctx:c.getContext('2d'),w:c.width,h:c.height};}
+function grid(ctx,w,h,step=45){
+ ctx.save();ctx.strokeStyle='rgba(112,153,116,.13)';ctx.lineWidth=1;
+ for(let x=20;x<w;x+=step){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+ for(let y=20;y<h;y+=step){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
+ ctx.restore();
+}
+function label(ctx,text,x,y,color='#55755c',size=13,align='left'){
+ ctx.fillStyle=color;ctx.font='700 '+size+'px Inter,system-ui';ctx.textAlign=align;ctx.fillText(text,x,y);ctx.textAlign='left';
+}
+function line(ctx,x1,y1,x2,y2,color='#9cba9c',width=2,dash=[]){
+ ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;
+ ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+}
+function circle(ctx,x,y,r,color,stroke='#fff'){
+ ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=color;ctx.fill();
+ if(stroke){ctx.lineWidth=2;ctx.strokeStyle=stroke;ctx.stroke();}
+}
+function arrow(ctx,x1,y1,x2,y2,color='#299b60',width=3,head=10){
+ const a=Math.atan2(y2-y1,x2-x1);
+ ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;
+ ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x2,y2);
+ ctx.lineTo(x2-head*Math.cos(a-.5),y2-head*Math.sin(a-.5));
+ ctx.lineTo(x2-head*Math.cos(a+.5),y2-head*Math.sin(a+.5));
+ ctx.closePath();ctx.fill();
+}
+function signed(v,d=2){return (v>0?'+':'')+fmt(v,d);}
+
+/* Station 1: electric potential map */
+function potentialSources(){
+ const type=$('potentialConfig').value,q=+$('potentialCharge').value,q2=+$('potentialCharge2').value;
+ if(type==='single')return [{x:450,y:240,q}];
+ if(type==='negative')return [{x:450,y:240,q:-q}];
+ if(type==='dipole')return [{x:330,y:240,q},{x:570,y:240,q:-q2}];
+ if(type==='like')return [{x:330,y:240,q},{x:570,y:240,q:q2}];
+ return [{x:330,y:240,q:2*q},{x:570,y:240,q:-q2}];
+}
+const PX_PER_M=130;
+function potentialAt(x,y,sources){
+ let v=0;
+ for(const s of sources){
+  const r=Math.hypot(x-s.x,y-s.y)/PX_PER_M;
+  if(r<.035)return NaN;
+  v+=K*s.q*1e-6/r;
+ }
+ return v;
+}
+function fieldAt(x,y,sources){
+ let ex=0,ey=0;
+ for(const s of sources){
+  const dx=(x-s.x)/PX_PER_M,dy=(y-s.y)/PX_PER_M,r2=dx*dx+dy*dy;
+  if(r2<.0012)continue;
+  const fac=K*s.q*1e-6/(r2*Math.sqrt(r2));
+  ex+=fac*dx;ey+=fac*dy;
+ }
+ return {ex,ey,mag:Math.hypot(ex,ey)};
+}
+function drawPotential(){
+ const {ctx,w,h}=canvas('potentialCanvas'),sources=potentialSources();
+ ctx.clearRect(0,0,w,h);grid(ctx,w,h,40);
+ label(ctx,'EQUIPOTENTIAL MAP · POTENTIAL IN kV',22,27);
+
+ // Equipotential contours via marching squares on the scalar potential grid.
+ const step=20,nx=Math.ceil(w/step),ny=Math.ceil(h/step),values=[];
+ for(let j=0;j<=ny;j++){
+  values[j]=[];
+  for(let i=0;i<=nx;i++)values[j][i]=potentialAt(i*step,j*step,sources)/1000;
+ }
+ const levels=[-160,-100,-60,-30,-15,-7,7,15,30,60,100,160];
+ levels.forEach(level=>{
+  ctx.beginPath();
+  const crossing=(x1,y1,v1,x2,y2,v2)=>{
+   if(!Number.isFinite(v1)||!Number.isFinite(v2)||(v1-level)*(v2-level)>0||v1===v2)return null;
+   const t=(level-v1)/(v2-v1);
+   return [x1+(x2-x1)*t,y1+(y2-y1)*t];
+  };
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+   const x=i*step,y=j*step,v=[values[j][i],values[j][i+1],values[j+1][i+1],values[j+1][i]];
+   const pts=[];
+   const edges=[[0,1,x,y,x+step,y],[1,2,x+step,y,x+step,y+step],[2,3,x+step,y+step,x,y+step],[3,0,x,y+step,x,y]];
+   for(const e of edges){
+    const p=crossing(e[2],e[3],v[e[0]],e[4],e[5],v[e[1]]);
+    if(p)pts.push(p);
+   }
+   if(pts.length>=2){
+    for(let a=0;a+1<pts.length;a+=2){ctx.moveTo(pts[a][0],pts[a][1]);ctx.lineTo(pts[a+1][0],pts[a+1][1]);}
+   }
+  }
+  ctx.strokeStyle=level>0?'rgba(198,105,89,.72)':'rgba(72,133,185,.75)';
+  ctx.lineWidth=1.45;ctx.stroke();
+ });
+ sources.forEach(s=>{
+  circle(ctx,s.x,s.y,27,s.q>0?'#db7770':'#5598d4');
+  label(ctx,(s.q>0?'+':'−')+Math.abs(s.q).toFixed(1),s.x,s.y+6,'#fff',17,'center');
+ });
+ const px=450+(+$('probeX').value)*PX_PER_M,py=240-(+$('probeY').value)*PX_PER_M;
+ circle(ctx,px,py,7,'#e99b35');
+ ctx.beginPath();ctx.arc(px,py,13,0,TAU);ctx.strokeStyle='#d18c31';ctx.lineWidth=2;ctx.stroke();
+ label(ctx,'P',px+13,py-11,'#a87526',14);
+ const V=potentialAt(px,py,sources),E=fieldAt(px,py,sources);
+ const dir=E.mag>0?Math.atan2(E.ey,E.ex):0;
+ if(Number.isFinite(V))arrow(ctx,px,py,px+50*Math.cos(dir),py-50*Math.sin(dir),'#299b60',3,10);
+ const names={single:'Single positive charge',negative:'Single negative charge',dipole:'Electric dipole',like:'Two positive charges',system:'Unequal charge system'};
+ $('potentialPattern').textContent=names[$('potentialConfig').value];
+ $('potentialChargeOut').textContent=fmt(+$('potentialCharge').value,1)+' μC';
+ $('potentialCharge2Out').textContent=fmt(+$('potentialCharge2').value,1)+' μC';
+ $('probeXOut').textContent=fmt(+$('probeX').value,1)+' m';
+ $('probeYOut').textContent=fmt(+$('probeY').value,1)+' m';
+ $('potentialRead').textContent=Number.isFinite(V)?fmt(V/1000,3)+' kV':'Very close to a source';
+ $('potentialFieldRead').textContent=sci(E.mag,2)+' N/C';
+ $('potentialDirectionRead').textContent=E.mag>0?fmt(Math.atan2(-E.ey,E.ex)*180/Math.PI,0)+'° from +x':'Undefined';
+ $('topPotential').textContent=Number.isFinite(V)?fmt(V/1000,2)+' kV':'— kV';
+}
+['potentialConfig','potentialCharge','potentialCharge2','probeX','probeY'].forEach(id=>$(id).addEventListener('input',drawPotential));
+$('potentialReset').addEventListener('click',()=>{$('probeX').value=0;$('probeY').value=1;drawPotential();});
+
+/* Station 2: potential energy and work */
+function energyParams(){
+ return {Q:+$('sourceQ').value*1e-6,q:+$('testQ').value*1e-6,rA:+$('distanceA').value,rB:+$('distanceB').value};
+}
+function drawEnergy(){
+ const {ctx,w,h}=canvas('energyCanvas'),p=energyParams(),VA=K*p.Q/p.rA,VB=K*p.Q/p.rB,UA=p.q*VA,UB=p.q*VB,dU=UB-UA;
+ ctx.clearRect(0,0,w,h);grid(ctx,w,h);
+ label(ctx,'POTENTIAL ENERGY · MOVING A TEST CHARGE',22,27);
+ const ox=260,oy=225;
+ circle(ctx,ox,oy,37,p.Q>=0?'#db7770':'#5598d4');
+ label(ctx,p.Q>=0?'+Q':p.Q<0?'−Q':'0',ox,oy+7,'#fff',20,'center');
+ const scale=145,ra=p.rA*scale,rb=p.rB*scale,angle=-.55;
+ const ax=ox+ra*Math.cos(angle),ay=oy+ra*Math.sin(angle),bx=ox+rb*Math.cos(angle),by=oy+rb*Math.sin(angle);
+ const progress=state.moveAnimating?state.moveProgress:state.moveProgress;
+ const currentR=(p.rA+(p.rB-p.rA)*progress)*scale,cx=ox+currentR*Math.cos(angle),cy=oy+currentR*Math.sin(angle);
+ ctx.beginPath();ctx.arc(ox,oy,Math.max(ra,rb)+18,0,TAU);ctx.strokeStyle='#d8e8d5';ctx.setLineDash([5,6]);ctx.stroke();ctx.setLineDash([]);
+ line(ctx,ox,oy,ax,ay,'#9cb99c',2,[5,5]);line(ctx,ox,oy,bx,by,'#9cb99c',2,[5,5]);
+ circle(ctx,ax,ay,15,'#fff','#e99b35');label(ctx,'A',ax,ay+5,'#a87526',12,'center');
+ circle(ctx,bx,by,15,'#fff','#468bd2');label(ctx,'B',bx,by+5,'#468bd2',12,'center');
+ arrow(ctx,ax,ay-35,bx,by-35,'#299b60',3,11);
+ circle(ctx,cx,cy,19,p.q>=0?'#e99b35':p.q<0?'#5598d4':'#92a695');
+ label(ctx,p.q>=0?'+q':p.q<0?'−q':'0',cx,cy+5,'#fff',12,'center');
+ label(ctx,'rₐ = '+fmt(p.rA,2)+' m',ax,ay+35,'#a87526',12,'center');
+ label(ctx,'rᵦ = '+fmt(p.rB,2)+' m',bx,by+35,'#468bd2',12,'center');
+ label(ctx,'Source charge fixed',ox,oy+72,'#607a64',13,'center');
+ label(ctx,'Wext = ΔU',650,90,'#2f8556',15,'center');
+ label(ctx,'Wfield = −ΔU',650,120,'#477fae',15,'center');
+ $('sourceQOut').textContent=(p.Q>=0?'+':'')+fmt(p.Q*1e6,1)+' μC';
+ $('testQOut').textContent=(p.q>=0?'+':'')+fmt(p.q*1e6,1)+' μC';
+ $('distanceAOut').textContent=fmt(p.rA,2)+' m';
+ $('distanceBOut').textContent=fmt(p.rB,2)+' m';
+ $('vaRead').textContent=sci(VA/1000,3)+' kV';
+ $('vbRead').textContent=sci(VB/1000,3)+' kV';
+ $('deltaURead').textContent=sci(dU*1000,3)+' mJ';
+ $('externalWorkRead').textContent=sci(dU*1000,3)+' mJ';
+ $('fieldWorkRead').textContent=sci(-dU*1000,3)+' mJ';
+ $('uaRead').textContent=sci(UA*1000,3)+' mJ';
+ $('ubRead').textContent=sci(UB*1000,3)+' mJ';
+ $('movementStatus').textContent=state.moveAnimating?'Moving A → B ('+Math.round(progress*100)+'%)':'Test charge at '+(progress<.5?'A':'B');
+ $('topEnergy').textContent=fmt(UB*1000,2)+' mJ';
+}
+['sourceQ','testQ','distanceA','distanceB'].forEach(id=>$(id).addEventListener('input',()=>{
+ state.moveAnimating=false;state.moveProgress=0;drawEnergy();
+}));
+$('moveChargeBtn').addEventListener('click',()=>{state.moveProgress=0;state.moveAnimating=true;drawEnergy();});
+$('resetMoveBtn').addEventListener('click',()=>{state.moveAnimating=false;state.moveProgress=0;drawEnergy();});
+
+/* Station 3: capacitor and dielectric */
+function capacitorParams(){
+ const A=+$('plateArea').value*1e-4,d=+$('plateGap').value*1e-3,Krel=+$('dielectricK').value,V0=+$('batteryVoltage').value,mode=$('capacitorMode').value;
+ const C0=EPS0*A/d,C=Krel*C0,Q0=C0*V0,Q=mode==='battery'?C*V0:Q0,V=mode==='battery'?V0:Q/C,E=V/d,U=.5*C*V*V;
+ return {A,d,Krel,V0,mode,C0,C,Q,V,E,U,Q0};
+}
+function drawCapacitor(){
+ const {ctx,w,h}=canvas('capacitorCanvas'),p=capacitorParams();
+ ctx.clearRect(0,0,w,h);grid(ctx,w,h);
+ label(ctx,'PARALLEL-PLATE CAPACITOR',24,27);
+ const left=315,right=585,top=90,bottom=345;
+ ctx.fillStyle='#5e9c72';ctx.fillRect(left-8,top,16,bottom-top);ctx.fillRect(right-8,top,16,bottom-top);
+ ctx.fillStyle='rgba(126,190,132,.16)';ctx.fillRect(left+8,top+8,right-left-16,bottom-top-16);
+ // Dielectric polarisation markers; plate charges and fields are schematic.
+ if(p.Krel>1.001){
+  for(let x=left+24;x<right-18;x+=34)for(let y=top+20;y<bottom-14;y+=32){
+   circle(ctx,x,y,3.5,'#d99b3d',null);circle(ctx,x+10,y,3.5,'#5598d4',null);
+   line(ctx,x+4,y,x+6,y,'#b88b3f',1.5);
+  }
+ }
+ for(let y=top+15;y<bottom-4;y+=27)arrow(ctx,left+26,y,right-28,y,'#299b60',2,8);
+ label(ctx,'+ + + +',left-9,top-16,'#c66c5e',16,'center');
+ label(ctx,'− − − −',right+8,bottom+24,'#4b85bd',16,'center');
+ line(ctx,left,top-28,right,top-28,'#df9b3a',2);
+ line(ctx,left,top-34,left,top-22,'#df9b3a',2);
+ line(ctx,right,top-34,right,top-22,'#df9b3a',2);
+ label(ctx,'d = '+fmt(p.d*1000,1)+' mm',450,top-39,'#a87526',13,'center');
+ label(ctx,'Dielectric K = '+fmt(p.Krel,1),450,390,'#55755c',14,'center');
+ if(p.mode==='battery'){
+  line(ctx,right,top+45,690,top+45,'#638f6e',3);
+  line(ctx,690,top+45,690,top+100,'#638f6e',3);
+  line(ctx,690,top+100,735,top+100,'#638f6e',3);
+  line(ctx,735,top+80,735,top+120,'#638f6e',3);
+  line(ctx,750,top+88,750,top+112,'#638f6e',3);
+  label(ctx,'Battery connected',755,top+65,'#55755c',12);
+ }
+ $('capacitorModeLabel').textContent=p.mode==='battery'?'Battery connected · V fixed':'Battery disconnected · Q fixed';
+ $('capCRead').textContent=fmt(p.C*1e9,3)+' nF';
+ $('capQRead').textContent=fmt(p.Q*1e6,3)+' μC';
+ $('capERead').textContent=fmt(p.E/1000,3)+' kV/m';
+ $('capVRead').textContent=fmt(p.V,2)+' V';
+ $('capURead').textContent=fmt(p.U*1e6,3)+' μJ';
+ $('capKRead').textContent=fmt(p.Krel,1);
+ $('plateAreaOut').textContent=fmt(p.A*1e4,0)+' cm²';
+ $('plateGapOut').textContent=fmt(p.d*1000,1)+' mm';
+ $('dielectricKOut').textContent=fmt(p.Krel,1);
+ $('batteryVoltageOut').textContent=fmt(p.V0,0)+' V';
+ $('dielectricNote').textContent=p.mode==='battery'?'Battery connected: V stays fixed. Inserting dielectric increases C, Q and stored energy.':'Battery disconnected: Q stays fixed. Inserting dielectric increases C but decreases V, E and stored energy.';
+ $('topCapacitance').textContent=fmt(p.C*1e9,2)+' nF';
+ $('topStoredEnergy').textContent=fmt(p.U*1e6,2)+' μJ';
+}
+['capacitorMode','plateArea','plateGap','dielectricK','batteryVoltage'].forEach(id=>$(id).addEventListener('input',drawCapacitor));
+
+/* Station 4: capacitor combinations */
+function networkParams(){
+ const c=[+$('c1').value,+$('c2').value,+$('c3').value],V=+$('networkVoltage').value,type=$('networkType').value;
+ const Ceq=type==='series'?1/(1/c[0]+1/c[1]+1/c[2]):c.reduce((a,b)=>a+b,0);
+ const totalQ=Ceq*V;
+ const voltages=type==='series'?c.map(ci=>totalQ/ci):c.map(()=>V);
+ const charges=type==='series'?c.map(()=>totalQ):c.map(ci=>ci*V);
+ const energy=.5*Ceq*1e-6*V*V;
+ return {c,V,type,Ceq,totalQ,voltages,charges,energy};
+}
+function drawNetwork(){
+ const {ctx,w,h}=canvas('networkCanvas'),p=networkParams();
+ ctx.clearRect(0,0,w,h);grid(ctx,w,h);
+ label(ctx,p.type==='series'?'THREE CAPACITORS IN SERIES':'THREE CAPACITORS IN PARALLEL',24,27);
+ if(p.type==='series'){
+  line(ctx,95,205,805,205,'#66866c',4);
+  line(ctx,95,205,95,120,'#66866c',3);
+  line(ctx,805,205,805,120,'#66866c',3);
+  line(ctx,95,120,805,120,'#66866c',3);
+  line(ctx,95,205,95,290,'#66866c',3);
+  line(ctx,805,205,805,290,'#66866c',3);
+  line(ctx,95,290,805,290,'#66866c',3);
+  [235,450,665].forEach((x,i)=>{
+   ctx.fillStyle='#5d9d70';ctx.fillRect(x-7,170,5,70);ctx.fillRect(x+4,170,5,70);
+   label(ctx,'C'+(i+1),x,260,'#55755c',14,'center');
+   label(ctx,fmt(p.c[i],1)+' μF',x,150,'#2f8556',12,'center');
+  });
+  label(ctx,'Supply '+p.V+' V',95,95,'#55755c',13);
+  label(ctx,'Series: same charge on each capacitor',450,350,'#55755c',13,'center');
+ }else{
+  line(ctx,140,90,760,90,'#66866c',4);
+  line(ctx,140,345,760,345,'#66866c',4);
+  line(ctx,140,90,140,345,'#66866c',3);
+  line(ctx,760,90,760,345,'#66866c',3);
+  [260,450,640].forEach((x,i)=>{
+   line(ctx,x,90,x,170,'#66866c',3);
+   ctx.fillStyle='#5d9d70';
+   ctx.fillRect(x-30,170,60,5);
+   ctx.fillRect(x-30,181,60,5);
+   line(ctx,x,186,x,345,'#66866c',3);
+   label(ctx,'C'+(i+1),x,215,'#55755c',14,'center');
+   label(ctx,fmt(p.c[i],1)+' μF',x,239,'#2f8556',12,'center');
+  });
+  label(ctx,'Battery: '+p.V+' V',450,64,'#55755c',13,'center');
+  label(ctx,'Parallel: same voltage across each capacitor',450,385,'#55755c',13,'center');
+ }
+ $('networkDiagramLabel').textContent=p.type==='series'?'Three capacitors connected in series':'Three capacitors connected in parallel';
+ $('networkStatus').textContent='Ideal capacitor model';
+ $('eqCRead').textContent=fmt(p.Ceq,3)+' μF';
+ $('eqQRead').textContent=fmt(p.totalQ,3)+' μC';
+ $('eqURead').textContent=fmt(p.energy*1000,3)+' mJ';
+ $('networkFormula').innerHTML=p.type==='series'?'1/Ceq = 1/C₁ + 1/C₂ + 1/C₃<small>Series combination</small>':'Ceq = C₁ + C₂ + C₃<small>Parallel combination</small>';
+ $('networkVoltagesRead').textContent=p.voltages.map(v=>fmt(v,2)).join(' / ')+' V';
+ $('networkChargesRead').textContent=p.charges.map(q=>fmt(q,2)).join(' / ')+' μC';
+ $('c1Out').textContent=fmt(p.c[0],1)+' μF';
+ $('c2Out').textContent=fmt(p.c[1],1)+' μF';
+ $('c3Out').textContent=fmt(p.c[2],1)+' μF';
+ $('networkVoltageOut').textContent=p.V+' V';
+ $('networkRule').textContent=p.type==='series'?'In series, the same charge magnitude appears on every capacitor. Voltage divides inversely with capacitance, and Ceq is less than the smallest capacitor.':'In parallel, every capacitor has the same voltage. Charges add, and the equivalent capacitance is the sum of the individual capacitances.';
+}
+['networkType','c1','c2','c3','networkVoltage'].forEach(id=>$(id).addEventListener('input',drawNetwork));
+$('networkReset').addEventListener('click',()=>{
+ $('c1').value=2;$('c2').value=4;$('c3').value=6;$('networkVoltage').value=12;$('networkType').value='series';drawNetwork();
+});
+
+/* Missions */
+document.querySelectorAll('[data-mission]').forEach(btn=>btn.addEventListener('click',()=>{
+ const id=btn.dataset.mission;
+ if(state.missions.has(id))state.missions.delete(id);else state.missions.add(id);
+ const done=state.missions.has(id);
+ $('mission'+id).classList.toggle('done',done);
+ btn.textContent=done?'✓ Completed':'Mark complete';
+ const n=state.missions.size;
+ $('missionCount').textContent=n+' / 3 COMPLETE';
+ $('missionProgress').style.width=(n/3*100)+'%';
+ $('missionHint').textContent=n===3?'All three investigations completed. Excellent work!':n+' of 3 missions completed.';
+}));
+
+/* CSV export */
+$('exportBtn').addEventListener('click',()=>{
+ const src=potentialSources(),px=450+(+$('probeX').value)*PX_PER_M,py=240-(+$('probeY').value)*PX_PER_M,Vp=potentialAt(px,py,src),E=fieldAt(px,py,src),ep=energyParams(),VA=K*ep.Q/ep.rA,VB=K*ep.Q/ep.rB,dU=ep.q*(VB-VA),cap=capacitorParams(),net=networkParams();
+ const rows=[
+  ['Electrostatic Potential and Capacitance Lab','Value','Unit'],
+  ['Potential configuration',$('potentialConfig').value,''],
+  ['Probe potential',Vp,'V'],
+  ['Probe electric field',E.mag,'N/C'],
+  ['Source charge',ep.Q,'C'],
+  ['Test charge',ep.q,'C'],
+  ['Initial potential energy',ep.q*VA,'J'],
+  ['Final potential energy',ep.q*VB,'J'],
+  ['Change in potential energy',dU,'J'],
+  ['Capacitor mode',cap.mode,''],
+  ['Capacitance',cap.C,'F'],
+  ['Capacitor charge',cap.Q,'C'],
+  ['Capacitor voltage',cap.V,'V'],
+  ['Capacitor field',cap.E,'V/m'],
+  ['Capacitor stored energy',cap.U,'J'],
+  ['Network connection',net.type,''],
+  ['Equivalent capacitance',net.Ceq,'μF'],
+  ['Network energy',net.energy,'J'],
+  ['Missions completed',state.missions.size,'of 3']
+ ];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='electrostatic-potential-capacitance-lab.csv';
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+});
+
+/* Reset every station */
+$('resetAll').addEventListener('click',()=>{
+ $('potentialConfig').value='dipole';$('potentialCharge').value=2;$('potentialCharge2').value=2;$('probeX').value=0;$('probeY').value=1;
+ $('sourceQ').value=3;$('testQ').value=2;$('distanceA').value=.5;$('distanceB').value=1.2;
+ state.moveProgress=0;state.moveAnimating=false;
+ $('capacitorMode').value='battery';$('plateArea').value=100;$('plateGap').value=2;$('dielectricK').value=4;$('batteryVoltage').value=100;
+ $('networkType').value='series';$('c1').value=2;$('c2').value=4;$('c3').value=6;$('networkVoltage').value=12;
+ state.missions.clear();
+ document.querySelectorAll('[data-mission]').forEach(b=>{
+  b.textContent='Mark complete';
+  $('mission'+b.dataset.mission).classList.remove('done');
+ });
+ $('missionCount').textContent='0 / 3 COMPLETE';
+ $('missionProgress').style.width='0%';
+ $('missionHint').textContent='Your completed missions will appear here.';
+ activateStation('potential',false);
+ drawAll();
+});
+
+/* Open published lab from the in-page button. */
+$('openLab').addEventListener('click',()=>{
+ window.open('https://anshagarwaal123-cmd.github.io/virtual-science-lab-content/playground/simulations/physics/class-12-electrostatic-potential-capacitance/','_blank','noopener');
+});
+
+/* Actual A-to-B test-charge animation */
+function drawAll(){drawPotential();drawEnergy();drawCapacitor();drawNetwork();}
+function animate(timestamp){
+ if(!state.lastFrame)state.lastFrame=timestamp;
+ const dt=Math.min(.04,(timestamp-state.lastFrame)/1000);
+ state.lastFrame=timestamp;
+ if(state.moveAnimating){
+  state.moveProgress=Math.min(1,state.moveProgress+dt/1.6);
+  if(state.moveProgress>=1){state.moveProgress=1;state.moveAnimating=false;}
+  if($('panel-energy').classList.contains('active'))drawEnergy();
+ }
+ requestAnimationFrame(animate);
+}
+activateStation('potential',false);
+drawAll();
+requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
