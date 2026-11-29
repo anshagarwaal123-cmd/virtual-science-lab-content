@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#eaf8ed" />
+<title>Electromagnetic Induction | Virtual Science Lab</title>
+<script id="experiment-metadata" type="application/json">
+{"id":"class-12-electromagnetic-induction","title":"Electromagnetic Induction","class":"12","chapter":"Electromagnetic Induction","chapterNumber":6,"description":"Explore magnetic flux, Faraday’s law, Lenz’s law, motional EMF, and self and mutual induction through interactive experiments."}
+</script>
+<style>
+:root{--green:#16834a;--green-dark:#11663a;--green-soft:#e7f7ec;--ink:#173327;--muted:#648071;--line:#d9eade;--paper:#fff;--bg:#f3faf4;--amber:#e5a329;--blue:#287ac2;--red:#d94d4d;--shadow:0 10px 28px rgba(29,91,54,.08)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1220px;margin:auto;padding:22px 20px 46px}
+.hero{background:linear-gradient(120deg,#e2f6e8,#f7fcf8 72%);border:1px solid #d4ebda;border-radius:24px;padding:25px 27px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero h1{font-size:clamp(27px,4vw,41px);line-height:1.1;margin:9px 0 10px;letter-spacing:-.035em}
+.hero p{max-width:760px;color:#567464;margin:0;line-height:1.6}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.pill{border:1px solid #cde5d3;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700;background:#ffffffc9;color:#37644a}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 2px 12px}
+.section-heading h2{font-size:18px;margin:0}
+.section-heading p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.station-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.station-card{min-height:100px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:13px 12px;box-shadow:0 3px 12px rgba(29,91,54,.035);transition:.18s;color:var(--ink)}
+.station-card:hover{transform:translateY(-2px);border-color:#9dcfaf}
+.station-card.active{background:#e9f8ed;border:2px solid var(--green);padding:12px 11px;box-shadow:0 5px 16px #16834a18}
+.station-num{display:inline-flex;align-items:center;justify-content:center;background:#eff7f0;color:var(--green-dark);width:25px;height:25px;border-radius:8px;font-size:12px;font-weight:800;margin-bottom:9px}
+.station-card.active .station-num{background:var(--green);color:white}
+.station-card strong{display:block;font-size:13px;line-height:1.25}
+.station-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.35}
+.lab-shell{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:21px;box-shadow:var(--shadow);overflow:hidden}
+.lab-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px 19px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lab-top h2{margin:0;font-size:18px}
+.lab-top p{margin:4px 0 0;color:var(--muted);font-size:12px}
+.lab-actions{display:flex;gap:7px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:#315844;border-radius:10px;padding:8px 12px;font-size:12px;font-weight:750}
+.btn:hover{border-color:#8cc69e;background:#f6fcf7}
+.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.primary:hover{background:var(--green-dark)}
+.stage-wrap{padding:15px 17px 11px}
+.stage-label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:0 2px 9px}
+.stage-label strong{font-size:13px}
+.stage-label span{font-size:11px;color:var(--muted)}
+.stage{position:relative;width:100%;height:440px;border-radius:16px;overflow:hidden;border:1px solid #d7eadc;background:#f6fcf7}
+.stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.stage-hint{position:absolute;left:12px;bottom:11px;background:#ffffffdf;border:1px solid #dcece0;color:#567464;border-radius:9px;padding:6px 9px;font-size:11px;pointer-events:none}
+.readouts{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:11px}
+.metric{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfefb;min-width:0}
+.metric span{display:block;color:var(--muted);font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.metric strong{display:block;font-size:18px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.metric small{font-size:10px;color:#809589}
+.lower-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:12px;padding:0 17px 17px}
+.graph-card,.mission-card,.controls-card,.concept-card{border:1px solid var(--line);border-radius:15px;background:#fcfefc;padding:13px}
+.card-title{font-size:13px;font-weight:800;margin:0 0 9px}
+.graph-card canvas{width:100%;height:145px;display:block}
+.mission-card{background:#f0faf2}
+.mission-card p{font-size:12px;color:#567464;line-height:1.55;margin:0}
+.mission-card strong{color:#245e3b}
+.panel-area{padding:0 17px 18px}
+.panel{display:none}
+.panel.active{display:block}
+.panel-head{border-top:1px solid var(--line);padding:17px 0 12px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.panel-head h3{font-size:17px;margin:0}
+.panel-head p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.control-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,.8fr);gap:12px}
+.controls-card{background:#fff}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 16px}
+.control{min-width:0}
+.control label{display:flex;justify-content:space-between;gap:10px;font-size:12px;font-weight:750;margin-bottom:7px}
+.control output{color:var(--green);font-variant-numeric:tabular-nums}
+.control input[type=range]{width:100%;accent-color:var(--green)}
+.control select{width:100%;padding:9px;border:1px solid var(--line);border-radius:9px;background:#f9fdf9;color:var(--ink)}
+.unit-note{font-size:10px;color:var(--muted);margin-top:3px}
+.concept-card{background:#f4faf5}
+.formula{font-family:Georgia,serif;font-size:20px;color:#176b3e;background:#e8f7ec;border-radius:10px;padding:11px 12px;margin:8px 0}
+.concept-card p,.concept-card li{font-size:12px;line-height:1.55;color:#587465}
+.concept-card ul{padding-left:17px;margin:8px 0}
+.concept-card p{margin:7px 0}
+.observation{margin-top:12px;background:#fff9e9;border:1px solid #f2e2b9;border-radius:12px;padding:11px 13px;color:#765b22;font-size:12px;line-height:1.5}
+.footer-note{text-align:center;color:#82968b;font-size:11px;padding:15px 0 0}
+.hidden{display:none!important}
+@media(max-width:850px){
+ .station-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lower-grid{grid-template-columns:1fr}
+ .control-layout{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .app{padding:12px 11px 30px}
+ .hero{padding:20px 17px;border-radius:18px}
+ .station-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .station-card{min-height:91px;padding:11px}
+ .station-card.active{padding:10px}
+ .station-card strong{font-size:12px}
+ .lab-shell{border-radius:17px}
+ .lab-top{padding:14px}
+ .stage-wrap{padding:12px 10px 9px}
+ .stage{height:410px;border-radius:12px}
+ .stage-label span{font-size:10px}
+ .readouts{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .metric{padding:9px}
+ .metric strong{font-size:17px}
+ .lower-grid{padding:0 10px 12px}
+ .panel-area{padding:0 10px 13px}
+ .control-grid{grid-template-columns:1fr;gap:13px}
+ .lab-actions .btn{padding:8px 10px}
+ .stage-hint{font-size:10px;max-width:80%}
+}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="hero">
+  <div class="eyebrow">Virtual Science Lab · Physics · Class 12</div>
+  <h1>Electromagnetic Induction</h1>
+  <p>Discover how a changing magnetic field produces an induced EMF. Move magnets, change coil properties, test Lenz’s law and investigate induction in nearby coils.</p>
+  <div class="hero-meta"><span class="pill">Chapter 6</span><span class="pill">5 interactive stations</span><span class="pill">Explore · Measure · Compare</span></div>
+</header>
+<section aria-labelledby="stationsTitle">
+  <div class="section-heading"><div><h2 id="stationsTitle">Choose an experiment station</h2><p>Select a station to open its controls and investigation.</p></div></div>
+  <div class="station-grid">
+    <button class="station-card active" data-station="flux" aria-pressed="true"><span class="station-num">01</span><strong>Magnetic Flux</strong><small>Field, area and orientation</small></button>
+    <button class="station-card" data-station="faraday" aria-pressed="false"><span class="station-num">02</span><strong>Faraday’s Law</strong><small>Changing flux and induced EMF</small></button>
+    <button class="station-card" data-station="lenz" aria-pressed="false"><span class="station-num">03</span><strong>Lenz’s Law</strong><small>Direction of induced current</small></button>
+    <button class="station-card" data-station="motional" aria-pressed="false"><span class="station-num">04</span><strong>Motional EMF</strong><small>Conducting rod moving in a field</small></button>
+    <button class="station-card" data-station="inductance" aria-pressed="false"><span class="station-num">05</span><strong>Self & Mutual Induction</strong><small>Induction between coils</small></button>
+  </div>
+</section>
+<section class="lab-shell" aria-label="Interactive experiment">
+  <div class="lab-top">
+    <div><h2 id="selectedStationName">Magnetic Flux</h2><p id="selectedStationSub">Investigate how magnetic flux depends on magnetic field, coil area and orientation.</p></div>
+    <div class="lab-actions"><button class="btn primary" id="playBtn">Pause</button><button class="btn" id="stepBtn">Step</button><button class="btn" id="resetBtn">Reset</button><button class="btn" id="csvBtn">Export CSV</button></div>
+  </div>
+  <div class="stage-wrap">
+    <div class="stage-label"><strong>Live simulation</strong><span id="stageMode">Interactive model · SI units</span></div>
+    <div class="stage"><canvas id="simCanvas" aria-label="Interactive electromagnetic induction simulation"></canvas><div class="stage-hint" id="stageHint">Adjust the controls below to change the magnetic flux.</div></div>
+    <div class="readouts">
+      <div class="metric"><span id="metric1Label">Magnetic field</span><strong id="metric1">0.50 T</strong><small id="metric1Unit">B</small></div>
+      <div class="metric"><span id="metric2Label">Coil area</span><strong id="metric2">10.0 cm²</strong><small id="metric2Unit">A</small></div>
+      <div class="metric"><span id="metric3Label">Magnetic flux</span><strong id="metric3">5.00 mWb</strong><small id="metric3Unit">Φ = BA cos θ</small></div>
+      <div class="metric"><span id="metric4Label">Flux linkage</span><strong id="metric4">0.200 Wb-turn</strong><small id="metric4Unit">NΦ</small></div>
+    </div>
+  </div>
+  <div class="lower-grid">
+    <div class="graph-card"><h3 class="card-title" id="graphTitle">Magnetic flux vs time</h3><canvas id="graphCanvas" aria-label="Live graph of the measured quantity"></canvas></div>
+    <aside class="mission-card"><h3 class="card-title">Investigation mission</h3><p id="missionText"><strong>Try this:</strong> Keep the magnetic field fixed. Rotate the coil from 0° to 90°. Observe how the magnetic flux changes and identify the angle at which it becomes zero.</p></aside>
+  </div>
+  <div class="panel-area">
+    <section class="panel active" id="panel-flux">
+      <div class="panel-head"><div><h3>Magnetic flux explorer</h3><p>Change the magnetic field, area, number of turns and angle between the field and the coil’s normal.</p></div></div>
+      <div class="control-layout"><div class="controls-card"><h4 class="card-title">Experiment controls</h4><div class="control-grid">
+        <div class="control"><label for="fB">Magnetic field, B <output id="fBOut">0.50 T</output></label><input id="fB" type="range" min="0" max="1.5" step="0.01" value="0.5"></div>
+        <div class="control"><label for="fA">Coil area, A <output id="fAOut">10.0 cm²</output></label><input id="fA" type="range" min="2" max="40" step="0.5" value="10"></div>
+        <div class="control"><label for="fN">Number of turns, N <output id="fNOut">40</output></label><input id="fN" type="range" min="1" max="150" step="1" value="40"></div>
+        <div class="control"><label for="fAngle">Angle, θ <output id="fAngleOut">0°</output></label><input id="fAngle" type="range" min="0" max="180" step="1" value="0"><div class="unit-note">Angle is measured from the coil’s normal to the field.</div></div>
+      </div></div><aside class="concept-card"><h4 class="card-title">Key idea</h4><div class="formula">Φ = B A cos θ</div><p>Magnetic flux measures how much magnetic field passes through a surface. Flux linkage is NΦ.</p><ul><li>Maximum positive flux at θ = 0°.</li><li>Zero flux at θ = 90°.</li><li>Negative flux at θ greater than 90°.</li></ul></aside></div>
+      <div class="observation" id="fluxObservation">Observation: The coil is facing the magnetic field, so the flux is maximum and positive.</div>
+    </section>
+    <section class="panel" id="panel-faraday">
+      <div class="panel-head"><div><h3>Faraday’s law laboratory</h3><p>Move a bar magnet through a coil and observe the induced EMF.</p></div></div>
+      <div class="control-layout"><div class="controls-card"><h4 class="card-title">Experiment controls</h4><div class="control-grid">
+        <div class="control"><label for="faDistance">Magnet position <output id="faDistanceOut">−1.20</output></label><input id="faDistance" type="range" min="-2.2" max="2.2" step="0.01" value="-1.2"><div class="unit-note">Drag the magnet in the simulation or use this slider.</div></div>
+        <div class="control"><label for="faSpeed">Magnet speed <output id="faSpeedOut">0.80 m/s</output></label><input id="faSpeed" type="range" min="0.1" max="2" step="0.05" value="0.8"></div>
+        <div class="control"><label for="faTurns">Coil turns, N <output id="faTurnsOut">80</output></label><input id="faTurns" type="range" min="10" max="200" step="5" value="80"></div>
+        <div class="control"><label for="faStrength">Magnet strength <output id="faStrengthOut">1.00×</output></label><input id="faStrength" type="range" min="0.3" max="2" step="0.05" value="1"></div>
+      </div></div><aside class="concept-card"><h4 class="card-title">Faraday’s law</h4><div class="formula">ε = −N (dΦ/dt)</div><p>The magnitude of induced EMF depends on how quickly magnetic flux linkage changes.</p><ul><li>Faster motion gives a larger EMF.</li><li>More coil turns give a larger EMF.</li><li>No flux change means no induced EMF.</li></ul></aside></div>
+      <div class="observation" id="faradayObservation">Observation: Move the magnet through the coil. The EMF changes sign as the magnet passes the centre.</div>
+    </section>
+    <section class="panel" id="panel-lenz">
+      <div class="panel-head"><div><h3>Lenz’s law investigation</h3><p>Predict the induced current direction from the change in magnetic flux.</p></div></div>
+      <div class="control-layout"><div class="controls-card"><h4 class="card-title">Experiment controls</h4><div class="control-grid">
+        <div class="control"><label for="lzDistance">Magnet position <output id="lzDistanceOut">−1.20</output></label><input id="lzDistance" type="range" min="-2.2" max="2.2" step="0.01" value="-1.2"></div>
+        <div class="control"><label for="lzDirection">Magnet direction</label><select id="lzDirection"><option value="1">Moving towards coil</option><option value="-1">Moving away from coil</option></select></div>
+        <div class="control"><label for="lzTurns">Coil turns, N <output id="lzTurnsOut">60</output></label><input id="lzTurns" type="range" min="10" max="160" step="5" value="60"></div>
+        <div class="control"><label for="lzStrength">Magnet strength <output id="lzStrengthOut">1.00×</output></label><input id="lzStrength" type="range" min="0.3" max="2" step="0.05" value="1"></div>
+      </div></div><aside class="concept-card"><h4 class="card-title">Lenz’s law</h4><div class="formula">ε = −N (dΦ/dt)</div><p>The induced current produces a magnetic field that opposes the <strong>change</strong> in magnetic flux that caused it.</p><ul><li>Approaching north pole: near coil face becomes north.</li><li>Receding north pole: near coil face becomes south.</li><li>Opposition is to the change, not simply to the field.</li></ul></aside></div>
+      <div class="observation" id="lenzObservation">Observation: The induced coil face opposes the magnet’s approach. Reverse the motion and the current direction reverses.</div>
+    </section>
+    <section class="panel" id="panel-motional">
+      <div class="panel-head"><div><h3>Motional EMF rail experiment</h3><p>Slide a conducting rod along rails through a uniform magnetic field.</p></div></div>
+      <div class="control-layout"><div class="controls-card"><h4 class="card-title">Experiment controls</h4><div class="control-grid">
+        <div class="control"><label for="mB">Magnetic field, B <output id="mBOut">0.80 T</output></label><input id="mB" type="range" min="0.1" max="1.8" step="0.05" value="0.8"></div>
+        <div class="control"><label for="mLength">Rod length, L <output id="mLengthOut">0.30 m</output></label><input id="mLength" type="range" min="0.1" max="0.8" step="0.01" value="0.3"></div>
+        <div class="control"><label for="mVelocity">Rod velocity, v <output id="mVelocityOut">1.50 m/s</output></label><input id="mVelocity" type="range" min="-3" max="3" step="0.05" value="1.5"></div>
+        <div class="control"><label for="mResistance">Circuit resistance, R <output id="mResistanceOut">2.0 Ω</output></label><input id="mResistance" type="range" min="0.5" max="10" step="0.1" value="2"></div>
+      </div></div><aside class="concept-card"><h4 class="card-title">Motional EMF</h4><div class="formula">|ε| = B L |v|</div><p>For a rod moving perpendicular to its length and the magnetic field, the motional EMF magnitude is B L v.</p><ul><li>Reverse the velocity to reverse polarity.</li><li>Increasing B, L or speed increases EMF.</li><li>Current is I = ε/R for the closed circuit.</li></ul></aside></div>
+      <div class="observation" id="motionalObservation">Observation: The moving rod separates charges and produces a potential difference across its ends.</div>
+    </section>
+    <section class="panel" id="panel-inductance">
+      <div class="panel-head"><div><h3>Self and mutual induction lab</h3><p>Change current in one coil and observe the induced EMF.</p></div></div>
+      <div class="control-layout"><div class="controls-card"><h4 class="card-title">Experiment controls</h4><div class="control-grid">
+        <div class="control"><label for="inMode">Induction type</label><select id="inMode"><option value="self">Self induction</option><option value="mutual">Mutual induction</option></select></div>
+        <div class="control"><label for="inRate">Rate of current change, dI/dt <output id="inRateOut">2.0 A/s</output></label><input id="inRate" type="range" min="-8" max="8" step="0.1" value="2"></div>
+        <div class="control"><label for="inL">Self-inductance, L <output id="inLOut">0.40 H</output></label><input id="inL" type="range" min="0.05" max="1.5" step="0.01" value="0.4"></div>
+        <div class="control"><label for="inM">Mutual inductance, M <output id="inMOut">0.12 H</output></label><input id="inM" type="range" min="0.01" max="0.8" step="0.01" value="0.12"></div>
+      </div></div><aside class="concept-card"><h4 class="card-title">Induction equations</h4><div class="formula">ε = −L (dI/dt)</div><div class="formula">ε₂ = −M (dI₁/dt)</div><p>Self-induction occurs in the same coil whose current is changing. Mutual induction occurs in a nearby second coil due to changing current in the first.</p><ul><li>Induced EMF opposes the change in current.</li><li>Greater inductance gives greater induced EMF.</li></ul></aside></div>
+      <div class="observation" id="inductanceObservation">Observation: Increase the rate of current change or the inductance to increase the magnitude of induced EMF.</div>
+    </section>
+  </div>
+</section>
+<div class="footer-note">Virtual Science Lab · Explore safely, observe carefully and record your results.</div>
+</main>
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('simCanvas'), ctx = canvas.getContext('2d'), graph = $('graphCanvas'), gctx = graph.getContext('2d');
+const stationNames = {flux:'Magnetic Flux',faraday:'Faraday’s Law',lenz:'Lenz’s Law',motional:'Motional EMF',inductance:'Self & Mutual Induction'};
+const stationSubs = {
+ flux:'Investigate how magnetic flux depends on magnetic field, coil area and orientation.',
+ faraday:'Move a bar magnet through a coil and measure the induced EMF.',
+ lenz:'Determine the direction of induced current from the change in magnetic flux.',
+ motional:'Move a conducting rod through a magnetic field and measure motional EMF.',
+ inductance:'Investigate induced EMF in the same coil and in a nearby coil.'
+};
+const missions = {
+ flux:'<strong>Try this:</strong> Keep the magnetic field fixed. Rotate the coil from 0° to 90°. Observe how the magnetic flux changes and identify the angle at which it becomes zero.',
+ faraday:'<strong>Try this:</strong> Move the magnet slowly through the coil, then increase its speed. Compare peak EMF. Next, double the number of turns.',
+ lenz:'<strong>Try this:</strong> Bring the north pole towards the coil. Predict the near coil face. Now move the magnet away and observe how the induced polarity reverses.',
+ motional:'<strong>Try this:</strong> Double the rod speed while keeping B and L fixed. Check whether the EMF doubles. Reverse the velocity and observe the polarity change.',
+ inductance:'<strong>Try this:</strong> Keep the current-change rate fixed and increase L or M. Compare the induced EMF in self and mutual induction modes.'
+};
+let station='flux', playing=true, lastTime=0, elapsed=0, distance=-1.2, velocity=.8, magnetVelocity=.8, rodPosition=.64, emfHistory=[], fluxHistory=[], drag=false, dragPointer=null, lastDragX=null;
+let values={B:.5,A:10,N:40,angle:0,faSpeed:.8,faTurns:80,faStrength:1,lzDirection:1,lzTurns:60,lzStrength:1,mB:.8,mL:.3,mV:1.5,mR:2,inMode:'self',inRate:2,inL:.4,inM:.12};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=(v,d=2)=>Number(v).toFixed(d);
+function resizeCanvas(c,context){
+ const r=c.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+ c.width=Math.max(1,Math.round(r.width*dpr));
+ c.height=Math.max(1,Math.round(r.height*dpr));
+ context.setTransform(dpr,0,0,dpr,0,0);
+}
+function sizeAll(){resizeCanvas(canvas,ctx);resizeCanvas(graph,gctx);draw();drawGraph();}
+function fieldLines(x1,y1,x2,y2,count=5,color='#76b5df'){
+ ctx.save();ctx.strokeStyle=color;ctx.lineWidth=1.2;
+ for(let i=0;i<count;i++){
+  let y=y1+(y2-y1)*(i/(count-1||1));
+  ctx.beginPath();ctx.moveTo(x1,y);ctx.bezierCurveTo((x1+x2)/2,y-28,x1+(x2-x1)*.7,y+28,x2,y);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(x2-7,y-4);ctx.lineTo(x2,y);ctx.lineTo(x2-7,y+4);ctx.stroke();
+ }
+ ctx.restore();
+}
+function text(t,x,y,size=13,color='#315b45',weight=600,align='left'){
+ ctx.save();ctx.font=`${weight} ${size}px system-ui`;ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(t,x,y);ctx.restore();
+}
+function magnet(x,y,w=110,h=38,flip=false){
+ ctx.save();ctx.shadowColor='#6f8978';ctx.shadowBlur=8;
+ if(flip){ctx.fillStyle='#df5b59';ctx.fillRect(x,y,w/2,h);ctx.fillStyle='#f4f7f5';ctx.fillRect(x+w/2,y,w/2,h);}
+ else{ctx.fillStyle='#f4f7f5';ctx.fillRect(x,y,w/2,h);ctx.fillStyle='#df5b59';ctx.fillRect(x+w/2,y,w/2,h);}
+ ctx.shadowBlur=0;ctx.strokeStyle='#9a5750';ctx.strokeRect(x,y,w,h);
+ text(flip?'N':'S',x+w*.25,y+h*.64,16,flip?'#fff':'#52635b',800,'center');
+ text(flip?'S':'N',x+w*.75,y+h*.64,16,flip?'#52635b':'#fff',800,'center');
+ ctx.restore();
+}
+function coil(x,y,rx=48,ry=90,turns=7){
+ ctx.save();ctx.strokeStyle='#b87836';ctx.lineWidth=3;
+ for(let i=0;i<turns;i++){let xx=x+(i-(turns-1)/2)*5;ctx.beginPath();ctx.ellipse(xx,y,rx,ry,0,0,Math.PI*2);ctx.stroke();}
+ ctx.restore();
+}
+function arrow(x1,y1,x2,y2,color='#16834a',width=3){
+ ctx.save();ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ let a=Math.atan2(y2-y1,x2-x1);
+ ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-10*Math.cos(a-.45),y2-10*Math.sin(a-.45));ctx.lineTo(x2-10*Math.cos(a+.45),y2-10*Math.sin(a+.45));ctx.closePath();ctx.fill();ctx.restore();
+}
+function drawFlux(w,h){
+ const areaScale=Math.sqrt(values.A/10),cx=w*.55,cy=h*.53,rx=Math.min(w*.19,150)*areaScale,ry=Math.min(h*.24,105)*areaScale,ang=values.angle*Math.PI/180;
+ ctx.save();ctx.strokeStyle='#a8cde6';ctx.lineWidth=1.2;
+ for(let i=-2;i<=2;i++){ctx.beginPath();ctx.moveTo(w*.11,cy+i*31);ctx.lineTo(w*.88,cy+i*31);ctx.stroke();arrow(w*.84,cy+i*31,w*.89,cy+i*31,'#8bb9d9',1.5);}
+ ctx.restore();
+ ctx.save();ctx.translate(cx,cy);ctx.rotate(ang*.35);ctx.strokeStyle='#ba7835';ctx.lineWidth=5;
+ ctx.beginPath();ctx.ellipse(0,0,rx*Math.max(.13,Math.abs(Math.cos(ang))),ry,0,0,Math.PI*2);ctx.stroke();ctx.lineWidth=2;
+ for(let i=1;i<Math.min(7,Math.ceil(values.N/18));i++){ctx.beginPath();ctx.ellipse(0,0,rx*Math.max(.13,Math.abs(Math.cos(ang)))-i*4,ry-i*4,0,0,Math.PI*2);ctx.stroke();}
+ ctx.restore();
+ const normalX=cx+Math.cos(ang)*rx*.82,normalY=cy-Math.sin(ang)*ry*.82;
+ arrow(cx,cy,normalX,normalY,'#16834a',4);text('Coil normal',normalX+9,normalY-7,12,'#16834a',700);
+ text('Uniform magnetic field B',w*.1,cy-96,13,'#3778a5',700);
+ text('θ = '+values.angle+'°',cx,cy+ry+42,13,'#6b5b2d',750,'center');
+ text('N turns',cx-rx-14,cy+ry+68,12,'#8a6239',650);
+}
+function drawMagnetCoil(w,h,isLenz=false){
+ const cy=h*.53,cx=w*.61,scale=Math.min(w/760,1.2),mx=clamp(cx+distance*112*scale-55,35,w-150);
+ fieldLines(mx+95,cy-20,cx-45,cy-20,4,'#b5d2e7');
+ magnet(mx,cy-20,110,40,distance>0);coil(cx,cy,48,92,9);
+ text('BAR MAGNET',mx+55,cy+47,10,'#75877d',750,'center');text('COIL',cx,cy+118,11,'#75877d',750,'center');
+ const phi=magFlux(distance,isLenz?values.lzStrength:values.faStrength);
+ const dir=isLenz?(distance<=0?1:-1)*values.lzDirection:Math.sign(magnetVelocity||1);
+ const rate=isLenz?.9:Math.abs(magnetVelocity);
+ const derivative=fluxDerivative(distance,isLenz?values.lzStrength:values.faStrength)*rate*dir;
+ const emf=-(isLenz?values.lzTurns:values.faTurns)*derivative;
+ if(isLenz){
+  const approaching=values.lzDirection===1,nearFace=approaching?'N':'S';
+  text('Induced near face: '+nearFace,cx,cy-128,14,'#16834a',800,'center');
+  const clockwise=(emf>=0);
+  text('Induced current: '+(clockwise?'clockwise':'anticlockwise'),cx,cy+150,13,'#16834a',750,'center');
+  arrow(cx+72,cy-5,cx+72,cy-48,clockwise?'#16834a':'#d18a27',3);
+ }else{text('Flux through coil: '+(phi*1000).toFixed(3)+' mWb',cx,cy-128,13,'#3778a5',700,'center');}
+ text('Drag the magnet ↔',w*.5,h-35,12,'#71887a',650,'center');
+}
+function drawMotional(w,h){
+ const left=w*.18,right=w*.82,top=h*.30,bottom=h*.73,rodX=left+(right-left)*rodPosition;
+ ctx.save();ctx.strokeStyle='#6d8e7b';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(left,top);ctx.lineTo(right,top);ctx.moveTo(left,bottom);ctx.lineTo(right,bottom);ctx.stroke();ctx.restore();
+ for(let x=left+22;x<right-5;x+=34)for(let y=top+25;y<bottom-5;y+=30){
+  ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle='#6ca5cc';ctx.fill();
+  ctx.beginPath();ctx.arc(x,y,1.2,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();
+ }
+ ctx.save();ctx.strokeStyle='#bd7832';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(rodX,top);ctx.lineTo(rodX,bottom);ctx.stroke();ctx.restore();
+ arrow(rodX,bottom+43,rodX+values.mV*35,bottom+43,values.mV>=0?'#16834a':'#d45a51',3);
+ text('v = '+fmt(values.mV,2)+' m/s',rodX,bottom+68,12,'#16834a',750,'center');
+ text('B out of page (•)',left+5,top-24,12,'#397ca8',700);
+ text('Conducting rod',rodX+12,(top+bottom)/2,12,'#8b6338',700);
+ text('Rail circuit',left,bottom+95,11,'#75877d',650);
+}
+function drawInductance(w,h){
+ const y=h*.49;
+ if(values.inMode==='self'){
+  const cx=w*.5;coil(cx,y,48,100,13);
+  arrow(cx-118,y,cx-60,y,'#16834a',3);
+  text('Changing current I',cx,y-128,13,'#567565',700,'center');
+  text('Induced EMF in the same coil',cx,y+145,13,'#287ac2',750,'center');
+  text('Self induction',cx,y+185,14,'#16834a',800,'center');
+ }else{
+  const x1=w*.32,x2=w*.7;coil(x1,y,35,85,11);coil(x2,y,35,85,11);
+  ctx.save();ctx.strokeStyle='#638574';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x1-60,y+95);ctx.lineTo(x1-60,y+145);ctx.lineTo(x2+60,y+145);ctx.lineTo(x2+60,y+95);ctx.stroke();ctx.restore();
+  text('Primary coil: changing current',x1,y-120,12,'#567565',700,'center');
+  text('Secondary coil: induced EMF',x2,y-120,12,'#567565',700,'center');
+  arrow(x1-80,y-5,x1-47,y-5,'#16834a',3);arrow(x1+65,y-5,x2-62,y-5,'#287ac2',3);
+  text('Mutual induction',w*.5,y+185,14,'#16834a',800,'center');
+ }
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#f6fcf7';ctx.fillRect(0,0,w,h);
+ ctx.save();ctx.fillStyle='#e8f3ea';
+ for(let x=14;x<w;x+=28)for(let y=14;y<h;y+=28){ctx.beginPath();ctx.arc(x,y,1,0,Math.PI*2);ctx.fill();}
+ ctx.restore();
+ if(station==='flux')drawFlux(w,h);
+ else if(station==='faraday'||station==='lenz')drawMagnetCoil(w,h,station==='lenz');
+ else if(station==='motional')drawMotional(w,h);
+ else drawInductance(w,h);
+ text(stationNames[station],18,28,13,'#286c45',800);
+}
+function magFlux(x,strength=1){return .00018*strength*Math.exp(-Math.pow(x/.82,2));}
+function fluxDerivative(x,strength=1){return magFlux(x,strength)*(-2*x/(.82*.82));}
+function calc(){
+ let m1,m2,m3,m4,obs,graphTitle,graphValue;
+ if(station==='flux'){
+  const phi=values.B*(values.A/10000)*Math.cos(values.angle*Math.PI/180),link=values.N*phi;
+  m1=[fmt(values.B,2)+' T','Magnetic field','B'];
+  m2=[fmt(values.A,1)+' cm²','Coil area','A'];
+  m3=[fmt(phi*1000,3)+' mWb','Magnetic flux','Φ = BA cos θ'];
+  m4=[fmt(link,3)+' Wb-turn','Flux linkage','NΦ'];
+  obs=values.angle===90?'At 90°, the field is parallel to the coil plane, so magnetic flux is zero.':values.angle>90?'The flux is negative because the normal component of the field is opposite to the chosen normal.':'The normal component of the field passes through the coil, giving positive magnetic flux.';
+  graphTitle='Magnetic flux vs time · parameter sweep';graphValue=phi;
+ }else if(station==='faraday'){
+  const phi=magFlux(distance,values.faStrength),dphi=fluxDerivative(distance,values.faStrength)*magnetVelocity,emf=-values.faTurns*dphi;
+  m1=[fmt(distance,2),'Magnet position','x'];
+  m2=[fmt(values.faSpeed,2)+' m/s','Magnet speed','v'];
+  m3=[fmt(phi*1000,3)+' mWb','Flux through one turn','Φ'];
+  m4=[fmt(emf,3)+' V','Induced EMF','ε = −N dΦ/dt'];
+  obs=Math.abs(emf)<.0001?'At this position the flux is changing very slowly, so the induced EMF is close to zero.':'The changing flux produces an induced EMF. Faster motion or more turns increases its magnitude.';
+  graphTitle='Induced EMF vs time';graphValue=emf;
+ }else if(station==='lenz'){
+  const motionSign=(distance<=0?1:-1)*values.lzDirection;
+  const dphi=fluxDerivative(distance,values.lzStrength)*.9*motionSign,emf=-values.lzTurns*dphi;
+  const approaching=values.lzDirection===1;
+  m1=[approaching?'Towards coil':'Away from coil','Magnet motion','Direction'];
+  m2=[fmt(distance,2),'Magnet position','x'];
+  m3=[fmt(emf,3)+' V','Induced EMF','ε'];
+  m4=[approaching?'Repels approach':'Opposes retreat','Coil response','Lenz’s law'];
+  obs=approaching?'The induced magnetic field opposes the increasing flux: the near face repels the approaching north pole.':'The induced magnetic field opposes the decreasing flux: the near face attracts the retreating north pole.';
+  graphTitle='Induced EMF polarity';graphValue=emf;
+ }else if(station==='motional'){
+  const emf=values.mB*values.mL*values.mV,current=emf/values.mR;
+  m1=[fmt(values.mB,2)+' T','Magnetic field','B'];
+  m2=[fmt(values.mL,2)+' m','Rod length','L'];
+  m3=[fmt(emf,3)+' V','Motional EMF','ε = BLv'];
+  m4=[fmt(current,3)+' A','Circuit current','I = ε/R'];
+  obs='The motional EMF is proportional to the rod speed. Reversing the direction of motion reverses the polarity.';
+  graphTitle='Motional EMF as velocity changes';graphValue=emf;
+ }else{
+  const emf=values.inMode==='self'?-values.inL*values.inRate:-values.inM*values.inRate;
+  m1=[values.inMode==='self'?'Self induction':'Mutual induction','Mode','Type'];
+  m2=[fmt(values.inRate,2)+' A/s','Current-change rate','dI/dt'];
+  m3=[fmt(emf,3)+' V','Induced EMF','ε'];
+  m4=[fmt(values.inMode==='self'?values.inL:values.inM,2)+' H','Inductance',values.inMode==='self'?'L':'M'];
+  obs='The negative sign shows that the induced EMF opposes the change in current. Reverse dI/dt and the EMF changes sign.';
+  graphTitle='Induced EMF vs current-change rate';graphValue=emf;
+ }
+ [['metric1',m1[0]],['metric2',m2[0]],['metric3',m3[0]],['metric4',m4[0]]].forEach(([id,v])=>$(id).textContent=v);
+ [['metric1Label',m1[1]],['metric2Label',m2[1]],['metric3Label',m3[1]],['metric4Label',m4[1]]].forEach(([id,v])=>$(id).textContent=v);
+ [['metric1Unit',m1[2]],['metric2Unit',m2[2]],['metric3Unit',m3[2]],['metric4Unit',m4[2]]].forEach(([id,v])=>$(id).textContent=v);
+ $(station+'Observation').textContent='Observation: '+obs;
+ $('graphTitle').textContent=graphTitle;
+ if(Number.isFinite(graphValue)){emfHistory.push(graphValue);if(emfHistory.length>100)emfHistory.shift();}
+ if(station==='flux'){fluxHistory.push(graphValue);if(fluxHistory.length>100)fluxHistory.shift();}
+ draw();drawGraph();
+}
+function drawGraph(){
+ const w=graph.clientWidth,h=graph.clientHeight;if(!w||!h)return;
+ gctx.clearRect(0,0,w,h);gctx.fillStyle='#fcfefc';gctx.fillRect(0,0,w,h);gctx.strokeStyle='#e4eee6';gctx.lineWidth=1;
+ for(let i=1;i<5;i++){let y=i*h/5;gctx.beginPath();gctx.moveTo(28,y);gctx.lineTo(w-8,y);gctx.stroke();}
+ gctx.beginPath();gctx.moveTo(28,8);gctx.lineTo(28,h-19);gctx.lineTo(w-8,h-19);gctx.strokeStyle='#9cb5a3';gctx.stroke();
+ const series=station==='flux'?fluxHistory:emfHistory;
+ if(series.length<2){gctx.fillStyle='#82978a';gctx.font='11px system-ui';gctx.fillText('Run or adjust the experiment to build a live trace.',40,h/2);return;}
+ const max=Math.max(...series.map(Math.abs),.00001),mid=(h-25)/2;
+ gctx.beginPath();series.forEach((v,i)=>{const x=28+i/(Math.max(1,series.length-1))*(w-40),y=mid-(v/max)*(mid-9);if(i===0)gctx.moveTo(x,y);else gctx.lineTo(x,y);});
+ gctx.strokeStyle='#16834a';gctx.lineWidth=2.5;gctx.stroke();gctx.fillStyle='#6f8878';gctx.font='10px system-ui';gctx.fillText('0',7,mid+3);gctx.fillText('time / setting →',w-92,h-4);
+}
+function syncControlLabels(){
+ const pairs={
+  fB:['fBOut',v=>fmt(v,2)+' T'],fA:['fAOut',v=>fmt(v,1)+' cm²'],fN:['fNOut',v=>v],fAngle:['fAngleOut',v=>v+'°'],
+  faDistance:['faDistanceOut',v=>fmt(v,2)],faSpeed:['faSpeedOut',v=>fmt(v,2)+' m/s'],faTurns:['faTurnsOut',v=>v],faStrength:['faStrengthOut',v=>fmt(v,2)+'×'],
+  lzDistance:['lzDistanceOut',v=>fmt(v,2)],lzTurns:['lzTurnsOut',v=>v],lzStrength:['lzStrengthOut',v=>fmt(v,2)+'×'],
+  mB:['mBOut',v=>fmt(v,2)+' T'],mLength:['mLengthOut',v=>fmt(v,2)+' m'],mVelocity:['mVelocityOut',v=>fmt(v,2)+' m/s'],mResistance:['mResistanceOut',v=>fmt(v,1)+' Ω'],
+  inRate:['inRateOut',v=>fmt(v,1)+' A/s'],inL:['inLOut',v=>fmt(v,2)+' H'],inM:['inMOut',v=>fmt(v,2)+' H']
+ };
+ Object.entries(pairs).forEach(([id,[out,format]])=>{const el=$(id);if(el)$(out).textContent=format(el.value);});
+}
+function setInputValues(){
+ const map={fB:'B',fA:'A',fN:'N',fAngle:'angle',faSpeed:'faSpeed',faTurns:'faTurns',faStrength:'faStrength',lzDirection:'lzDirection',lzTurns:'lzTurns',lzStrength:'lzStrength',mB:'mB',mLength:'mL',mVelocity:'mV',mResistance:'mR',inMode:'inMode',inRate:'inRate',inL:'inL',inM:'inM'};
+ Object.entries(map).forEach(([id,key])=>{if($(id))values[key]=$(id).tagName==='SELECT'?$(id).value:Number($(id).value);});
+}
+function activateStation(name,scrollToPanel=false){
+ if(!stationNames[name])return;
+ station=name;
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+ document.querySelectorAll('.station-card').forEach(b=>{const on=b.dataset.station===name;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on));});
+ $('selectedStationName').textContent=stationNames[name];
+ $('selectedStationSub').textContent=stationSubs[name];
+ $('missionText').innerHTML=missions[name];
+ $('stageHint').textContent=({flux:'Adjust the controls below to change magnetic flux.',faraday:'Drag the bar magnet left or right, or use the position slider.',lenz:'Move the magnet and reverse its direction to test Lenz’s law.',motional:'Change the magnetic field, rod length and rod velocity.',inductance:'Switch between self induction and mutual induction.'})[name];
+ $('stageMode').textContent=name==='faraday'||name==='lenz'?'Drag magnet · SI units':'Interactive model · SI units';
+ emfHistory=[];fluxHistory=[];calc();
+ if(scrollToPanel&&window.innerWidth<700)$('panel-'+name).scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('[data-station]').forEach(b=>b.addEventListener('click',()=>activateStation(b.dataset.station,true)));
+document.querySelectorAll('.panel input,.panel select').forEach(el=>el.addEventListener('input',()=>{
+ setInputValues();syncControlLabels();
+ if(el.id==='faDistance'||el.id==='lzDistance'){
+  const next=Number(el.value);
+  if(el.id==='faDistance')magnetVelocity=Math.sign(next-distance||1)*values.faSpeed;
+  distance=next;
+ }
+ if(el.id==='faSpeed')velocity=Number(el.value);
+ calc();
+}));
+function setDistance(v){
+ distance=clamp(v,-2.2,2.2);
+ const id=station==='lenz'?'lzDistance':'faDistance';
+ if($(id))$(id).value=distance;
+ syncControlLabels();
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(station!=='faraday'&&station!=='lenz')return;
+ const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,w=r.width,cx=w*.61,scale=Math.min(w/760,1.2),magnetCenter=cx+distance*112*scale;
+ if(Math.abs(x-magnetCenter)<105||x<w*.7){
+  drag=true;dragPointer=e.pointerId;canvas.setPointerCapture(e.pointerId);
+  setDistance((x-cx)/(112*scale));lastDragX=x;magnetVelocity=values.faSpeed;calc();
+ }
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!drag||e.pointerId!==dragPointer)return;
+ const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,cx=r.width*.61,scale=Math.min(r.width/760,1.2);
+ if(lastDragX!==null&&station==='faraday')magnetVelocity=Math.sign(x-lastDragX||1)*values.faSpeed;
+ lastDragX=x;setDistance((x-cx)/(112*scale));calc();
+});
+function endDrag(e){if(drag&&e.pointerId===dragPointer){drag=false;dragPointer=null;lastDragX=null;}}
+canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);
+$('playBtn').addEventListener('click',()=>{playing=!playing;$('playBtn').textContent=playing?'Pause':'Play';});
+$('stepBtn').addEventListener('click',()=>{
+ if(station==='faraday'||station==='lenz'){
+  const dir=station==='lenz'?values.lzDirection:1;
+  if(station==='faraday')magnetVelocity=values.faSpeed;
+  setDistance(distance+.18*dir);calc();
+ }else if(station==='flux'){
+  values.angle=(values.angle+10)%181;$('fAngle').value=values.angle;syncControlLabels();calc();
+ }else if(station==='motional'){
+  rodPosition=clamp(rodPosition+(values.mV>=0?.05:-.05),.12,.88);calc();
+ }else{
+  values.inRate=clamp(values.inRate+.2,-8,8);$('inRate').value=values.inRate;syncControlLabels();calc();
+ }
+});
+$('resetBtn').addEventListener('click',()=>{
+ const defaults={fB:.5,fA:10,fN:40,fAngle:0,faDistance:-1.2,faSpeed:.8,faTurns:80,faStrength:1,lzDistance:-1.2,lzDirection:1,lzTurns:60,lzStrength:1,mB:.8,mLength:.3,mVelocity:1.5,mResistance:2,inMode:'self',inRate:2,inL:.4,inM:.12};
+ Object.entries(defaults).forEach(([id,v])=>$(id).value=v);
+ setInputValues();distance=-1.2;rodPosition=.64;playing=true;$('playBtn').textContent='Pause';emfHistory=[];fluxHistory=[];syncControlLabels();calc();
+});
+$('csvBtn').addEventListener('click',()=>{
+ const rows=[['time_or_sample','station','value','unit']],arr=station==='flux'?fluxHistory:emfHistory;
+ arr.forEach((v,i)=>rows.push([i,station,v,station==='flux'?'Wb':'V']));
+ if(rows.length===1)rows.push([0,station,'No samples yet','']);
+ const csv=rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+ const blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=`${station}-readings.csv`;a.click();URL.revokeObjectURL(url);
+});
+function animate(t){
+ if(!lastTime)lastTime=t;
+ const dt=Math.min((t-lastTime)/1000,.04);lastTime=t;
+ if(playing){
+  elapsed+=dt;
+  if(station==='faraday'){
+   const phase=elapsed*values.faSpeed*.65;
+   distance=1.85*Math.sin(phase);
+   magnetVelocity=1.85*values.faSpeed*.65*Math.cos(phase);
+   $('faDistance').value=distance;syncControlLabels();
+  }else if(station==='lenz'){
+   magnetVelocity=(distance<=0?1:-1)*values.lzDirection*.9;
+  }else if(station==='motional'){
+   rodPosition=clamp(rodPosition+values.mV*.18*dt,.12,.88);
+  }
+  calc();
+ }
+ requestAnimationFrame(animate);
+}
+setInputValues();syncControlLabels();activateStation('flux');window.addEventListener('resize',sizeAll);sizeAll();requestAnimationFrame(animate);
+})();
+</script>
+</body>
+</html>
